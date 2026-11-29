@@ -42,7 +42,7 @@ function createWindow() {
           '({ editor: Boolean(document.querySelector(".CodeMirror")), title: document.title })'
         );
         console.log('Desktop smoke test:', result);
-        app.exit(result.editor && result.title.startsWith('Note Studio Pro') ? 0 : 1);
+        app.exit(result.editor && result.title.endsWith('Note Studio Pro') ? 0 : 1);
       } catch (error) {
         console.error(error);
         app.exit(1);

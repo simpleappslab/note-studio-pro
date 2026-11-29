@@ -1,5 +1,9 @@
 name: Create GitHub release
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release.yml
   workflow_dispatch:
     inputs:
       tag:
@@ -7,11 +11,43 @@ on:
         required: true
 permissions:
   contents: read
+concurrency:
+  group: github-release
+  cancel-in-progress: false
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - id: version
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          if [ -n "$REQUESTED_TAG" ] && [ "$REQUESTED_TAG" != "$tag" ]; then
+            echo "Requested release tag must match package.json" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+          if ! grep -Fxq "$tag" <<< "$existing"; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
   desktop:
+    needs: plan
+    if: needs.plan.outputs.publish == 'true'
     uses: ./.github/workflows/desktop.yml
   release:
-    needs: desktop
+    needs: [plan, desktop]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -41,5 +77,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          NOTE_STUDIO_RELEASE_TAG: ${{ inputs.tag }}
+          NOTE_STUDIO_RELEASE_TAG: ${{ needs.plan.outputs.tag }}
           NOTE_STUDIO_RELEASE_COMMIT: ${{ github.sha }}

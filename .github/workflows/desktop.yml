@@ -1,0 +1,67 @@
+name: Build desktop installers
+on:
+  push:
+    branches: [desktop-installers]
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - 'dist/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - '.github/workflows/desktop.yml'
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            target: win
+            arch: x64
+            extension: exe
+          - runner: macos-15
+            target: mac
+            arch: arm64
+            extension: dmg
+          - runner: macos-15-intel
+            target: mac
+            arch: x64
+            extension: dmg
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:pwa
+      - run: node desktop/package-desktop.mjs
+      - name: Build installer
+        working-directory: desktop-stage
+        run: npx --yes electron-builder@26.18.1 --${{ matrix.target }} --${{ matrix.arch }} --publish never
+      - name: Smoke-test Windows app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $app = Get-ChildItem desktop-release -Recurse -Filter 'Note Studio Pro.exe' | Select-Object -First 1
+          if (!$app) { throw 'Packaged application missing' }
+          $process = Start-Process -FilePath $app.FullName -ArgumentList '--smoke-test' -PassThru -Wait
+          exit $process.ExitCode
+      - name: Smoke-test macOS app
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          app="$(find desktop-release -path '*/Contents/MacOS/Note Studio Pro' -print -quit)"
+          test -n "$app"
+          "$app" --smoke-test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-${{ matrix.target }}-${{ matrix.arch }}
+          path: desktop-release/*.${{ matrix.extension }}
+          if-no-files-found: error

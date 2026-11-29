@@ -4,6 +4,12 @@ Note Studio Pro is a browser-local text and code editor inspired by Notepad++. A
 
 ## Installable app and offline use
 
+### Windows and macOS installers
+
+Download the Windows x64 setup executable or the macOS disk image from [GitHub Releases](https://github.com/simpleappslab/note-studio-pro/releases). On macOS, choose arm64 for Apple silicon or x64 for Intel, then drag the app to Applications. The macOS builds are ad-hoc signed and are not notarized. The desktop editor runs offline and keeps its drafts in its own local profile. Use workspace export/import to move drafts between installs.
+
+### Browser installation
+
 Open [Note Studio Pro](https://simpleappslab.github.io/note-studio-pro/) and choose **Install app**. Chrome and Edge can open it in a separate app window; Safari on Mac offers **File → Add to Dock**.
 
 Wait for **Available offline** before disconnecting. Offline support includes the editor, all language modes, diff, Markdown preview and schema generation. Drafts stay local. Use workspace export/import when moving between web addresses.

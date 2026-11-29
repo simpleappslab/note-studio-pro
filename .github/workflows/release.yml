@@ -5,11 +5,13 @@ on:
       tag:
         description: Tag matching package.json version
         required: true
-        default: v1.8.0
 permissions:
   contents: read
 jobs:
+  desktop:
+    uses: ./.github/workflows/desktop.yml
   release:
+    needs: desktop
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -29,6 +31,11 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run package:web
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: desktop-release
       - name: Publish release
         run: node scripts/publish-release.mjs
         env:

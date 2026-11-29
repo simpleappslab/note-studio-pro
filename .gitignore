@@ -6,3 +6,5 @@ release/
 __pycache__/
 test-results/
 playwright-report/
+desktop-stage/
+desktop-release/

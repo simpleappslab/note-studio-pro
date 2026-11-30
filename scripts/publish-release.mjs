@@ -9,6 +9,14 @@ const commit=process.env.NOTE_STUDIO_RELEASE_COMMIT;
 if(!commit||!/^[0-9a-f]{40}$/.test(commit))throw Error('A full source commit SHA is required.');
 const files=(await readdir('release')).filter(name=>name.endsWith('.zip')||name==='SHA256SUMS.txt').map(name=>'release/'+name);
 if(files.length!==3)throw Error('Expected both ZIPs and their checksums.');
+const installers=(await readdir('desktop-release')).filter(name=>/\.(exe|dmg)$/.test(name)).sort();
+const expected=[
+  'Note-Studio-Pro-'+pkg.version+'-mac-arm64.dmg',
+  'Note-Studio-Pro-'+pkg.version+'-mac-x64.dmg',
+  'Note-Studio-Pro-'+pkg.version+'-win-x64.exe',
+];
+if(JSON.stringify(installers)!==JSON.stringify(expected))throw Error('Expected all three desktop installers.');
+files.push(...installers.map(name=>'desktop-release/'+name));
 const args=['release','create',tag,...files,'--repo',repository,'--target',commit,'--title','Note Studio Pro '+pkg.version,'--notes-file','RELEASE-NOTES.md'];
 const child=spawn('gh',args,{stdio:'inherit'});
 child.on('error',error=>{throw error;});

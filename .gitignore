@@ -9,3 +9,5 @@ playwright-report/
 
 /mobile-build/
 /android/.idea/
+desktop-stage/
+desktop-release/

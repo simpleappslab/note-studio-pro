@@ -37,7 +37,7 @@ jobs:
       - name: Verify standalone PDF Studio is live
         run: |
           node --input-type=module <<'JS'
-          const response = await fetch('https://simpleappslab.github.io/pdf-studio/', {
+          const response = await fetch('https://simpleappslab.github.io/PdfStudioPro/', {
             signal: AbortSignal.timeout(15000),
           });
           if (!response.ok || !(await response.text()).includes('<title>AllNote PDF Studio</title>')) {

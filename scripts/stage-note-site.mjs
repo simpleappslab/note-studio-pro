@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const pdfUrl = 'https://simpleappslab.github.io/pdf-studio/';
+const pdfUrl = 'https://simpleappslab.github.io/PdfStudioPro/';
 const source = path.resolve('dist');
 const output = path.resolve('note-site');
 const pdfVendor = new Set([

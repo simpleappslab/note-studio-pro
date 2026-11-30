@@ -57,7 +57,7 @@ jobs:
             adb shell cmd connectivity airplane-mode enable
             adb shell svc wifi disable
             adb shell svc data disable
-            cd android && ./gradlew connectedDebugAndroidTest --no-daemon
+            cd android && ./gradlew :app:connectedDebugAndroidTest --no-daemon
 
   ios:
     runs-on: macos-15

@@ -6,5 +6,8 @@ release/
 __pycache__/
 test-results/
 playwright-report/
+
+/mobile-build/
+/android/.idea/
 desktop-stage/
 desktop-release/

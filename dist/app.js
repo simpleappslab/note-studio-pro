@@ -29,7 +29,10 @@
   };
   const detectLanguage=(name,content='')=>NotepadLanguage.detect(content,name);
   const autoLanguageFor=f=>typeof f.languageAuto==='boolean'?f.languageAuto:!languages[f.language]||f.language===NotepadLanguage.fromFilename(f.name);
-  const defaultSettings={theme:'light',fontSize:13,tabSize:2,indentWithTabs:false,wrap:false,lineNumbers:true,minimap:true,brackets:true,trailing:false,sidebar:true};
+  const THEMES={system:'Match device',light:'Light',dark:'Dark',contrast:'High contrast',paper:'Paper',ocean:'Ocean'};
+  const THEME_COLOR={light:'#151a35',dark:'#0b0d19',contrast:'#000000',paper:'#3a2f25',ocean:'#0f3a40'};
+  const deviceDark=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  const defaultSettings={theme:'system',fontSize:13,tabSize:2,indentWithTabs:false,wrap:false,lineNumbers:true,minimap:true,brackets:true,trailing:false,sidebar:true};
   let settings={...defaultSettings};
   let files=[]; let activeId; let storageFailed=false; let storageWarned=false; let restoringIssue=false;
   let saveTimer; let minimapTimer; let searchTimer; let secondary=null; let splitLinked=null; let splitSource=null; let activeEditor=null;
@@ -60,7 +63,7 @@
       settings={...defaultSettings,...saved.settings};
       settings.fontSize=Math.max(10,Math.min(24,Number(settings.fontSize)||13));
       settings.tabSize=[2,4,8].includes(Number(settings.tabSize))?Number(settings.tabSize):2;
-      settings.theme=settings.theme==='dark'?'dark':'light';
+      settings.theme=Object.hasOwn(THEMES,settings.theme)?settings.theme:'system';
     } else initialFiles();
   } catch {initialFiles();restoringIssue=true;}
   function docFor(f) {if(!docs.has(f.id)) docs.set(f.id,new CodeMirror.Doc(f.content,languages[f.language].mode));return docs.get(f.id);}
@@ -182,8 +185,18 @@
     if(!$('secondary-pane').hidden&&secondary)linkSplit();activeEditor=cm;renderFiles();renderBookmarks();updateStatus();updateMap();if(!$('search-panel').hidden)runSearch(false);scheduleSave();refreshEditors();markdownPreview.update(true);jsonPreview?.sync();
     $('tabs').querySelector('.tab.active')?.scrollIntoView({block:'nearest',inline:'nearest'});if(focus)cm.focus();
   }
+  function resolvedTheme(){return settings.theme==='system'?(deviceDark?.matches?'dark':'light'):settings.theme;}
+  function applyTheme(){
+    const t=resolvedTheme();document.body.dataset.theme=t;document.documentElement.dataset.theme=t;
+    document.body.toggleAttribute('data-dark',t==='dark'||t==='contrast');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content',THEME_COLOR[t]);
+    const name=$('theme-picker-name');if(name)name.textContent=THEMES[settings.theme];
+    document.querySelectorAll('[data-theme-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themePick===settings.theme)));
+  }
+  deviceDark?.addEventListener?.('change',()=>{if(settings.theme==='system')applyTheme();});
+  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-theme-pick]');if(!b)return;settings.theme=b.dataset.themePick;applySettings();});
   function applySettings(){
-    document.body.toggleAttribute('data-dark',settings.theme==='dark');
+    applyTheme();
     document.body.classList.toggle('sidebar-hidden',!settings.sidebar);
     for(const ed of [cm,secondary].filter(Boolean)){ed.setOption('lineWrapping',settings.wrap);ed.setOption('lineNumbers',settings.lineNumbers);ed.setOption('tabSize',settings.tabSize);ed.setOption('indentUnit',settings.tabSize);ed.setOption('indentWithTabs',settings.indentWithTabs);ed.setOption('autoCloseBrackets',settings.brackets);ed.setOption('showTrailingSpace',settings.trailing);ed.getWrapperElement().style.fontSize=settings.fontSize+'px';}
     $('minimap').hidden=!settings.minimap;$('wrap-button').setAttribute('aria-pressed',String(settings.wrap));$('map-button').setAttribute('aria-pressed',String(settings.minimap));
@@ -446,7 +459,7 @@
   }
   function showSettings(){
     showModal('Editor settings',`<button class="button" id="pi-settings">PI masking settings</button>
-      <div class="setting-row"><div><strong>Appearance</strong><span>Workspace color theme</span></div><select id="setting-theme" aria-label="Appearance"><option value="light">Light</option><option value="dark">Dark</option></select></div>
+      <div class="setting-row"><div><strong>Appearance</strong><span>Workspace color theme</span></div><select id="setting-theme" aria-label="Appearance">${Object.entries(THEMES).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></div>
       <div class="setting-row"><div><strong>Font size</strong><span>Editor text, in pixels</span></div><input type="number" id="setting-font" min="10" max="24" aria-label="Font size"></div>
       <div class="setting-row"><div><strong>Indent size</strong><span>Spaces per indentation level</span></div><select id="setting-indent" aria-label="Indent size"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="8">8 spaces</option></select></div>
       ${[['tabs','Use tab characters','Indent with tabs instead of spaces',settings.indentWithTabs],['wrap','Word wrap','Keep long lines in view',settings.wrap],['numbers','Line numbers','A little help finding your place',settings.lineNumbers],['map','Document map','See the shape of your file',settings.minimap],['brackets','Auto-close brackets','A matching pair, every time',settings.brackets],['trailing','Show trailing spaces','Highlight whitespace at line endings',settings.trailing]].map(([key,title,desc,checked])=>`<div class="setting-row"><div><strong>${title}</strong><span>${desc}</span></div><input class="switch" type="checkbox" id="setting-${key}" aria-label="${title}" ${checked?'checked':''}></div>`).join('')}`,[{text:'Done',className:'primary',action:closeModal}]);
@@ -462,7 +475,7 @@
     ['new','New document','Ctrl N','plus'],['open','Open files…','Ctrl O','open'],['save','Save file to device','Ctrl S','save'],['save-as','Save file as…','Ctrl Shift S','save'],['rename','Rename document…','','note'],['duplicate-file','Duplicate document','','note'],['close','Close document','','close'],['close-others','Close other documents','','close'],
     ['undo','Undo','Ctrl Z','undo'],['redo','Redo','Ctrl Shift Z','redo'],['select-all','Select all','Ctrl A','note'],['mask-ai','Mask for AI','','shield'],['copy-all','Copy all text to clipboard','','copy'],['duplicate-line','Duplicate line / selection','Ctrl D','note'],['delete-line','Delete current line','Ctrl Shift K','note'],['comment','Toggle comment','Ctrl /','code'],['uppercase','Convert to UPPERCASE','Ctrl Shift U','code'],['lowercase','Convert to lowercase','Ctrl U','code'],['read-only','Toggle read-only mode','','shield'],
     ['find','Find in document','Ctrl F','search'],['replace','Find and replace','Ctrl H','replace'],['diff','Diff checker · compare text & files','Ctrl Alt D','diff'],['find-next','Find next','F3','down'],['find-prev','Find previous','Shift F3','up'],['goto','Go to line…','Ctrl G','right'],['bookmark','Toggle line bookmark','Ctrl F2','bookmark'],['next-bookmark','Next bookmark','F2','bookmark'],['previous-bookmark','Previous bookmark','Shift F2','bookmark'],
-    ['wrap','Toggle word wrap','Alt Z','wrap'],['sidebar','Toggle explorer','','folder'],['minimap','Toggle document map','','map'],['split','Toggle split editor','','split'],['markdown','Markdown preview','Ctrl Alt M','preview'],['fold-all','Fold all code','','code'],['unfold-all','Unfold all code','','code'],['line-numbers','Toggle line numbers','','note'],['focus','Toggle focus mode','','expand'],['theme','Toggle light / dark theme','','sun'],['zoom-in','Increase font size','','plus'],['zoom-out','Decrease font size','','note'],['zoom-reset','Reset font size','','note'],
+    ['wrap','Toggle word wrap','Alt Z','wrap'],['sidebar','Toggle explorer','','folder'],['minimap','Toggle document map','','map'],['split','Toggle split editor','','split'],['markdown','Markdown preview','Ctrl Alt M','preview'],['fold-all','Fold all code','','code'],['unfold-all','Unfold all code','','code'],['line-numbers','Toggle line numbers','','note'],['focus','Toggle focus mode','','expand'],['theme','Next theme','','sun'],['zoom-in','Increase font size','','plus'],['zoom-out','Decrease font size','','note'],['zoom-reset','Reset font size','','note'],
     ['auto-language','Auto-detect document language','','code'],['language','Set document language…','','code'],['format','Format / indent code','Ctrl Shift F','code'],['format-json','Format & validate JSON','','code'],['minify-json','Minify JSON','','code'],['stringify-json','Stringify JSON (escape text)','','code'],['destringify-json','Destringify JSON (unescape string)','','code'],['transpose','Data transpose (rows ↔ columns)','','code'],['json-preview','JSON preview & tree','','code'],['schema','Generate JSON Schema / OpenAPI from JSON','','code'],['sort','Sort lines A → Z','','sort'],['sort-desc','Sort lines Z → A','','sort'],['dedupe','Remove duplicate lines','','note'],['trim','Trim trailing spaces','','code'],['remove-empty','Remove empty lines','','note'],['eol','Toggle LF / CRLF line endings','','replace'],['export','Export workspace backup','','save'],['import','Import workspace backup…','','open'],['settings','Editor settings…','','settings'],['shortcuts','Keyboard shortcuts','','keyboard'],['about','About Note Studio Pro','','note']
   ];
   const commandById=id=>commands.find(c=>c[0]===id);
@@ -475,7 +488,7 @@
   }
   const menuMap={File:['new','open','save','save-as','-', 'rename','duplicate-file','close','close-others','-','export','import'],Edit:['undo','redo','-','select-all','copy-all','duplicate-line','delete-line','comment','-','uppercase','lowercase','read-only'],Search:['find','replace','find-next','find-prev','-','goto','bookmark','next-bookmark','previous-bookmark'],View:['wrap','line-numbers','minimap','sidebar','split','markdown','focus','-','fold-all','unfold-all','-','theme','zoom-in','zoom-out','zoom-reset'],Language:['auto-language','-',...Object.keys(languages).map(k=>'lang:'+k)],Tools:['mask-ai','diff','transpose','json-preview','schema','-','format','format-json','minify-json','stringify-json','destringify-json','-','sort','sort-desc','dedupe','trim','remove-empty','-','settings'],Help:['shortcuts','about']};
   $('menus').innerHTML=Object.keys(menuMap).map(name=>`<button class="menu-button" data-menu="${name}" aria-haspopup="menu" aria-expanded="false">${name}</button>`).join('');
-  function actionChecked(id){return ({wrap:settings.wrap,'line-numbers':settings.lineNumbers,minimap:settings.minimap,sidebar:settings.sidebar,split:!$('secondary-pane').hidden,markdown:markdownPreview.isOpen(),focus:document.body.classList.contains('focus-mode'),theme:settings.theme==='dark','read-only':activeFile().readOnly})[id];}
+  function actionChecked(id){return ({wrap:settings.wrap,'line-numbers':settings.lineNumbers,minimap:settings.minimap,sidebar:settings.sidebar,split:!$('secondary-pane').hidden,markdown:markdownPreview.isOpen(),focus:document.body.classList.contains('focus-mode'),theme:false,'read-only':activeFile().readOnly})[id];}
   function closeDropdown(){const d=$('dropdown');d.hidden=true;d.innerHTML='';document.querySelectorAll('[data-menu]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-expanded','false');});}
   function showDropdown(items,anchor,point){
     const d=$('dropdown');d.innerHTML=items.map(item=>{if(item==='-')return '<div class="menu-separator" role="separator"></div>';if(item==='auto-language'){const checked=activeFile().languageAuto;return `<button role="menuitemradio" aria-checked="${checked}" data-dropdown="auto-language" class="${checked?'checked':''}">${icon(checked?'check':'code')}<span>Auto-detect language</span></button>`;}if(item.startsWith('lang:')){const key=item.slice(5),l=languages[key],checked=!activeFile().languageAuto&&activeFile().language===key;return `<button role="menuitemradio" aria-checked="${checked}" class="${checked?'checked':''}" data-dropdown="${item}">${checked?icon('check'):'<span class="check-spacer"></span>'}<span>${l.label}</span></button>`;}const c=commandById(item);if(!c)return '';const checked=actionChecked(item);return `<button role="${checked!==undefined?'menuitemcheckbox':'menuitem'}" ${checked!==undefined?`aria-checked="${checked}"`:''} class="${checked?'checked':''}" data-dropdown="${item}">${icon(checked?'check':c[3])}<span>${escapeHTML(c[1])}</span>${c[2]?`<kbd>${c[2]}</kbd>`:''}</button>`;}).join('');jsonPreview?.updateActions();
@@ -534,7 +547,7 @@
       case 'fold-all':cm.operation(()=>{for(let i=0;i<cm.lineCount();i++)cm.foldCode({line:i,ch:0},null,'fold');});break;
       case 'unfold-all':cm.operation(()=>{for(let i=0;i<cm.lineCount();i++)cm.foldCode({line:i,ch:0},null,'unfold');});break;
       case 'focus':document.body.classList.toggle('focus-mode');refreshEditors();break;
-      case 'theme':settings.theme=settings.theme==='light'?'dark':'light';applySettings();break;
+      case 'theme':{const keys=Object.keys(THEMES);settings.theme=keys[(keys.indexOf(settings.theme)+1)%keys.length];applySettings();notify(`Theme: ${THEMES[settings.theme]}`);break;}
       case 'zoom-in':settings.fontSize=Math.min(24,settings.fontSize+1);applySettings();break;
       case 'zoom-out':settings.fontSize=Math.max(10,settings.fontSize-1);applySettings();break;
       case 'zoom-reset':settings.fontSize=13;applySettings();break;

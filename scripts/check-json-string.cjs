@@ -44,12 +44,14 @@ test('read-only blocks both transformations',()=>{
     const h=harness('"hello"',{readOnly:true});h.run(decode);assert.equal(h.state.writes,0);assert.equal(h.state.boundaries,0);
   }
 });
-test('both actions are reachable through quick tools, menu and dispatch',()=>{
+test('both actions are reachable through the Tools panel, shortcuts and dispatch',()=>{
   const html=fs.readFileSync(require('node:path').join(__dirname,'../dist/index.html'),'utf8');
   for(const action of ['stringify-json','destringify-json']){
     assert.ok(html.includes('data-action="'+action+'"'));
     assert.ok(app.includes("case '"+action+"':transformJSONString("));
     assert.ok(app.includes("['"+action+"',"));
   }
-  assert.ok(app.includes("'minify-json','stringify-json','destringify-json','-'"));
+  const json=html.match(/<section class="tool-group" data-group="json">.*?<\/section>/s)[0];
+  for(const action of ['stringify-json','destringify-json'])assert.ok(json.includes('data-action="'+action+'"'));
+  assert.ok(app.includes("'Alt+KeyQ':'stringify-json'")&&app.includes("'Alt+Shift+KeyQ':'destringify-json'"));
 });

@@ -21,7 +21,7 @@ await cp(source, output, {
 
 const index = path.join(output, 'index.html');
 const page = await readFile(index, 'utf8');
-const original = '<a class="tool-button" href="pdf-studio.html" aria-label="PDF Studio" title="Open PDF Studio"><svg><use href="#i-note"/></svg><span>PDF Studio</span></a>';
-if (!page.includes(original)) throw Error('PDF Studio toolbar markup changed.');
-const link = '<a class="tool-button" href="' + pdfUrl + '" target="_blank" rel="noopener noreferrer" aria-label="Open PDF Studio in a new tab" title="Open PDF Studio"><svg aria-hidden="true"><use href="#i-note"/></svg></a>';
+const original = '<a class="rail-button" id="pdf-studio-link" href="pdf-studio.html" aria-label="PDF Studio" title="Open PDF Studio (Alt+P)"><svg aria-hidden="true"><use href="#i-note"/></svg><span>PDF</span></a>';
+if (!page.includes(original)) throw Error('PDF Studio rail link markup changed.');
+const link = '<a class="rail-button" id="pdf-studio-link" href="' + pdfUrl + '" target="_blank" rel="noopener noreferrer" aria-label="Open PDF Studio in a new tab" title="Open PDF Studio (Alt+P)"><svg aria-hidden="true"><use href="#i-note"/></svg><span>PDF</span></a>';
 await writeFile(index, page.replace(original, link));

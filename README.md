@@ -32,9 +32,19 @@ Serve `dist/` with any static HTTP server. All editor assets are included; no CD
 - UTF-8 file opening, drag and drop, download saving, LF/CRLF output, local draft restoration, and workspace backup import/export.
 - Light/dark theme, font size, indentation settings, word wrap, line numbers, document map, focus mode, keyboard shortcuts and a command palette.
 
+## Tools panel, shortcuts and Help & About
+
+The icon rail on the left switches the side panel between Files, Tools, Bookmarks and Theme, and opens Search, PDF Studio and Settings. Click the highlighted icon again to hide the panel and give the editor the full width. The **Tools** menu opens the same Tools panel.
+
+The Tools panel lists every tool in six groups: File, Edit, View, JSON, Privacy, and Help & About. Open one group at a time, or type in **Filter tools** to search by name. When the open file is JSON, the JSON group opens first. Ctrl+K (Cmd+K on Mac) still searches every command.
+
+Every tool has a keyboard shortcut, shown beside it in the panel and on **Help & About → Keyboard shortcuts** (Alt+/). Existing shortcuts are unchanged. On a Mac, ⌥ (Option) replaces Alt, so these shortcuts take priority over Option-key characters while the app is open.
+
+Help & About holds eight pages: Help and guides (F1), Keyboard shortcuts, About, Privacy policy, Terms of use, Open-source licences, Accessibility statement, and Legal notice. They open over the editor and work offline. Details only the maker can supply are marked like `[CONTACT EMAIL]` in `dist/help.js`; replace them before publishing.
+
 ## Markdown preview
 
-Click the eye icon in the toolbar, choose **View → Markdown preview**, or press **Ctrl+Alt+M** (Cmd+Alt+M on Mac). A live preview opens beside the source and follows the active document. On narrow screens it appears below the editor. The preview supports headings, emphasis, links, nested lists, task lists, blockquotes, fenced code, tables and strikethrough. Heading links navigate within the preview. Opening linked split view closes Markdown preview, and vice versa.
+Choose **Markdown preview** in the View group of the Tools panel or **View → Markdown preview**, or press **Ctrl+Alt+M** (Cmd+Alt+M on Mac). A live preview opens beside the source and follows the active document. On narrow screens it appears below the editor. The preview supports headings, emphasis, links, nested lists, task lists, blockquotes, fenced code, tables and strikethrough. Heading links navigate within the preview. Opening linked split view closes Markdown preview, and vice versa.
 
 Rendering runs locally in a bundled worker, including offline in the extension. Source text and undo history are preserved. Raw HTML is displayed as text, unsafe link schemes are rejected, and external images appear as links to avoid automatic network requests. Embedded PNG/JPEG/GIF/WebP data images can render inline. The preview supports source documents up to 5 MB and generated HTML up to 8 MB.
 
@@ -46,7 +56,7 @@ The status bar shows the language with an Auto badge. Choosing a language manual
 
 ## Diff checker
 
-Open **Diff** on the toolbar, **Tools → Diff checker**, or press **Ctrl+Alt+D** (Cmd+Alt+D on Mac). Compare editable copies of open tabs, local UTF-8 files, or pasted text. Added and removed lines are highlighted, gaps align the two versions, and Previous/Next jumps between changes. Optional spaces/tabs ignoring and synchronized scrolling are available. Enable **Highlight matching text** to highlight matching lines in blue on both sides; additions and removals retain their colours. Each pane has a copy-all icon that copies its entire text. The main toolbar and Edit menu also offer **Copy all text** for the active document. Copying preserves the current selection and does not change the text. Export .diff downloads an exact unified patch, including whitespace changes even if hidden in the view. Source tabs are unchanged; comparison copies are kept until reload.
+Choose **Compare (diff)** in the Edit group of the Tools panel, or press **Ctrl+Alt+D** (Cmd+Alt+D on Mac). Compare editable copies of open tabs, local UTF-8 files, or pasted text. Added and removed lines are highlighted, gaps align the two versions, and Previous/Next jumps between changes. Optional spaces/tabs ignoring and synchronized scrolling are available. Enable **Highlight matching text** to highlight matching lines in blue on both sides; additions and removals retain their colours. Each pane has a copy-all icon that copies its entire text. The Edit group of the Tools panel (Alt+C) and the Edit menu also offer **Copy all text** for the active document. Copying preserves the current selection and does not change the text. Export .diff downloads an exact unified patch, including whitespace changes even if hidden in the view. Source tabs are unchanged; comparison copies are kept until reload.
 
 Use the **→** arrow beside a change in the left pane to copy that change to the right, or **←** in the right pane to copy it to the left. **Copy to left / Copy to right** in the toolbar applies to the current change selected with Previous/Next. Merging replaces only that change, including insertions and deletions, and immediately refreshes the comparison. Undo in the destination pane restores the previous text. Merges affect comparison copies only; use Copy all to take the merged result back to a document. With Ignore spaces & tabs enabled, hidden whitespace-only differences are left alone. For more than 1,000 changes, use the toolbar arrows.
 
@@ -54,13 +64,13 @@ Comparison supports up to 5 MB and 100,000 lines per side. A bundled Web Worker 
 
 ## JSON stringify and destringify
 
-Choose **Stringify JSON** or **Destringify JSON** from Quick Tools, the Tools menu, or the command palette (Ctrl+K / Cmd+K). The action transforms the selection in the focused editor pane, or the entire document if nothing is selected. Undo restores the original text.
+Choose **Stringify JSON** or **Destringify JSON** from the JSON group of the Tools panel (Alt+Q and Alt+Shift+Q), or the command palette (Ctrl+K / Cmd+K). The action transforms the selection in the focused editor pane, or the entire document if nothing is selected. Undo restores the original text.
 
 Stringify encodes the exact text as a quoted JSON string, escaping quotes, backslashes, tabs and newlines. For example, `{"name":"Note"}` becomes `"{\"name\":\"Note\"}"`. It preserves formatting and large numeric literals because it does not parse the text first. Destringify decodes exactly one layer of a valid quoted JSON string; it restores the original text without reformatting. Malformed input and non-string JSON values show an error without changing the document. Both actions respect read-only mode and run locally, including offline.
 
 ## Data transpose
 
-Open **Data transpose** from Quick Tools, Tools, or the command palette. It loads the selected text, or the active document when nothing is selected. Edit or paste input, select formats and click **Transpose** to swap rows and columns. Copy the complete result or open it in a new tab; the original document stays unchanged.
+Open **Transpose data** from the JSON group of the Tools panel (Alt+X) or the command palette. It loads the selected text, or the active document when nothing is selected. Edit or paste input, select formats and click **Transpose** to swap rows and columns. Copy the complete result or open it in a new tab; the original document stays unchanged.
 
 Supports CSV, Excel-style tab-separated text, JSON arrays of arrays, and JSON arrays of objects with scalar values. Object keys become a header row before transposition; keys from all objects are included in first-seen order. JSON output is always an array of arrays and preserves exact numeric tokens and scalar types. CSV/TSV cells stay strings when converted to JSON. Nested JSON cell values and duplicate object keys are rejected.
 
@@ -70,13 +80,13 @@ Quoted separators, escaped quotes, multiline cells, empty cells and CRLF records
 
 ## JSON preview & tree
 
-Choose **JSON preview & tree** in Quick Tools, Tools, or the command palette. **Tree** displays expandable objects and arrays, property names, types and item counts. **Preview** shows formatted, read-only JSON with syntax highlighting; **Copy JSON** copies the complete formatted result. Collapse all resets the tree. Each opening reads the active document; Refresh reloads the snapshot.
+Choose **Tree view** in the JSON group of the Tools panel (Alt+Y) or **JSON preview & tree** in the command palette. **Tree** displays expandable objects and arrays, property names, types and item counts. **Preview** shows formatted, read-only JSON with syntax highlighting; **Copy JSON** copies the complete formatted result. Collapse all resets the tree. Each opening reads the active document; Refresh reloads the snapshot.
 
 Source text is unchanged. Invalid JSON shows an error. Numbers retain their exact spelling and precision; duplicate keys retain their order. Processing stays local and works offline. Limits: 5 MB input, 50,000 values, 128 nesting levels and 8 MB formatted output. Tree branches load 100 children at a time, with up to 5,000 displayed values; the formatted preview and copy contain the complete result.
 
 ## JSON to Schema
 
-Open **Generate schema** in Quick Tools, **Tools → Generate JSON Schema / OpenAPI from JSON**, or search for “schema” in the command palette. Use an open document, a local JSON file, pasted JSON or the included example. Generation runs locally in a bundled Web Worker and leaves the source document unchanged.
+Open **To schema or OpenAPI** in the JSON group of the Tools panel (Alt+Shift+J), or search for “schema” in the command palette. Use an open document, a local JSON file, pasted JSON or the included example. Generation runs locally in a bundled Web Worker and leaves the source document unchanged.
 
 Choose JSON Schema 2020-12, 2019-09, Draft 07, Draft 06 or Draft 04; OpenAPI 3.2, 3.1 or 3.0; or Swagger/OpenAPI 2.0. API targets can produce a standalone Schema Object or a starter OpenAPI document containing a reusable component (a definition for Swagger 2.0). JSON input cannot reveal API operations, servers or authentication; supply these details separately. Copy the complete output, download JSON/YAML, or open it in a new editor tab.
 
@@ -96,7 +106,7 @@ CodeMirror 5 is used under its MIT license, included in `dist/vendor/LICENSE-Cod
 
 ## PDF Studio
 
-Open **PDF Studio** from the Notes toolbar. Use the page thumbnails to organize a document, then draw or place markup and signatures directly on the page. Use **Compress and protect** for lossless or configurable raster compression and password changes. The PDF engines ship with the app, so these tools also work offline in the installed extension and the cached PWA.
+Open **PDF Studio** from the icon rail on the left of the Notes workspace, or press Alt+P. Use the page thumbnails to organize a document, then draw or place markup and signatures directly on the page. Use **Compress and protect** for lossless or configurable raster compression and password changes. The PDF engines ship with the app, so these tools also work offline in the installed extension and the cached PWA.
 
 Choose **Open PDF** through a browser that supports file handles to enable **Save** to the opened file. **Save As** uses the browser's save picker when available and downloads a copy otherwise.
 

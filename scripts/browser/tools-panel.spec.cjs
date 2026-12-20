@@ -10,8 +10,8 @@ const shots = (info) => {
 
 async function openEditor(page) {
   await page.goto('/');
-  await expect(page.locator('.CodeMirror')).toBeVisible();
-  await page.locator('.CodeMirror').click();
+  await expect(page.locator('#editor .CodeMirror')).toBeVisible();
+  await page.locator('#editor .CodeMirror').click();
 }
 
 test('the Tools panel groups every tool, filters by name and runs tools', async ({page}) => {
@@ -50,7 +50,7 @@ test('the JSON group opens first for a JSON file', async ({page}) => {
   const json = page.locator('.tool-group[data-group=json]');
   await expect(json.locator('.tool-group-toggle')).toHaveAttribute('aria-expanded', 'true');
   await expect(json.locator('.tool-group-context')).toBeVisible();
-  await page.locator('.CodeMirror').click();
+  await page.locator('#editor .CodeMirror').click();
   await page.keyboard.press('Alt+KeyM');
   await expect(page.locator('#toasts')).toContainText('JSON minified.');
   await page.keyboard.press('Alt+KeyJ');
@@ -74,7 +74,7 @@ test('new shortcuts run their tools and keep existing ones', async ({page}) => {
   await page.keyboard.press('Alt+KeyA');
   await expect(page.getByRole('heading', {name: 'Mask for AI'})).toBeVisible();
   await page.keyboard.press('Escape');
-  await page.locator('.CodeMirror').click();
+  await page.locator('#editor .CodeMirror').click();
   await page.keyboard.press('Alt+KeyZ');
   await expect(page.locator('#wrap-button')).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Control+Alt+KeyD');

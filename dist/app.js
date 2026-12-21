@@ -31,8 +31,10 @@
   const autoLanguageFor=f=>typeof f.languageAuto==='boolean'?f.languageAuto:!languages[f.language]||f.language===NotepadLanguage.fromFilename(f.name);
   const THEMES={system:'Match device',light:'Light',dark:'Dark',contrast:'High contrast',paper:'Paper',ocean:'Ocean'};
   const THEME_COLOR={light:'#151a35',dark:'#0b0d19',contrast:'#000000',paper:'#3a2f25',ocean:'#0f3a40'};
+  const PANELS=['files','tools','bookmarks','theme'];
+  const isMac=/Mac|iPhone|iPad/.test(navigator.platform);
   const deviceDark=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
-  const defaultSettings={theme:'system',fontSize:13,tabSize:2,indentWithTabs:false,wrap:false,lineNumbers:true,minimap:true,brackets:true,trailing:false,sidebar:true};
+  const defaultSettings={theme:'system',fontSize:13,tabSize:2,indentWithTabs:false,wrap:false,lineNumbers:true,minimap:true,brackets:true,trailing:false,sidebar:true,panel:'files'};
   let settings={...defaultSettings};
   let files=[]; let activeId; let storageFailed=false; let storageWarned=false; let restoringIssue=false;
   let saveTimer; let minimapTimer; let searchTimer; let secondary=null; let splitLinked=null; let splitSource=null; let activeEditor=null;
@@ -64,6 +66,7 @@
       settings.fontSize=Math.max(10,Math.min(24,Number(settings.fontSize)||13));
       settings.tabSize=[2,4,8].includes(Number(settings.tabSize))?Number(settings.tabSize):2;
       settings.theme=Object.hasOwn(THEMES,settings.theme)?settings.theme:'system';
+      settings.panel=PANELS.includes(settings.panel)?settings.panel:'files';
     } else initialFiles();
   } catch {initialFiles();restoringIssue=true;}
   function docFor(f) {if(!docs.has(f.id)) docs.set(f.id,new CodeMirror.Doc(f.content,languages[f.language].mode));return docs.get(f.id);}
@@ -125,6 +128,7 @@
     $('readonly-label').textContent=f.readOnly?'Read only':'Editable';
     $('editor-footnote').querySelector('span:last-child').textContent=isDirty(f)?'Local draft · Changes pending on device':'Less setup. More flow.';
     document.title=`${isDirty(f)?'• ':''}${f.name} — Note Studio Pro`;
+    renderBookmarkPanel();renderToolGroups();
   }
   function fileType(f){const l=languages[f.language];return `<span class="file-type ${l.ext}" aria-hidden="true">${escapeHTML(l.glyph)}</span>`;}
   function updateStatus() {
@@ -173,7 +177,7 @@
   cm.on('gutterClick',(ed,line,gutter)=>{if(gutter==='bookmarks')toggleBookmark(line);});
   function renderBookmarks(){cm.operation(()=>{cm.eachLine(h=>{if(h.gutterMarkers?.bookmarks)cm.setGutterMarker(h,'bookmarks',null);});for(const n of activeFile().bookmarks){if(n<cm.lineCount())cm.setGutterMarker(n,'bookmarks',bookmarkMarker());}});}
   function bookmarkMarker(){const mark=document.createElement('div');mark.className='line-bookmark';mark.textContent='◆';mark.title='Bookmark · click to remove';return mark;}
-  function toggleBookmark(line=editorForAction().getCursor().line){const info=cm.lineInfo(line);cm.setGutterMarker(line,'bookmarks',info.gutterMarkers?.bookmarks?null:bookmarkMarker());rememberBookmarks();scheduleSave();}
+  function toggleBookmark(line=editorForAction().getCursor().line){const info=cm.lineInfo(line);cm.setGutterMarker(line,'bookmarks',info.gutterMarkers?.bookmarks?null:bookmarkMarker());rememberBookmarks();renderBookmarkPanel();scheduleSave();}
   function jumpBookmark(direction){const all=activeFile().bookmarks.slice().sort((a,b)=>a-b);if(!all.length){notify('Click the left gutter or press Ctrl+F2 to add a bookmark.');return;}const line=editorForAction().getCursor().line;const target=direction>0?(all.find(n=>n>line)??all[0]):(all.slice().reverse().find(n=>n<line)??all.at(-1));cm.setCursor(target,0);cm.scrollIntoView({line:target,ch:0},100);cm.focus();}
   function refreshEditors(){requestAnimationFrame(()=>{cm.refresh();secondary?.refresh();updateMap();});}
   function unlinkSplit(){if(splitLinked&&splitSource){splitSource.unlinkDoc(splitLinked);splitLinked=null;splitSource=null;}}
@@ -198,10 +202,62 @@
   function applySettings(){
     applyTheme();
     document.body.classList.toggle('sidebar-hidden',!settings.sidebar);
+    applyPanels();
     for(const ed of [cm,secondary].filter(Boolean)){ed.setOption('lineWrapping',settings.wrap);ed.setOption('lineNumbers',settings.lineNumbers);ed.setOption('tabSize',settings.tabSize);ed.setOption('indentUnit',settings.tabSize);ed.setOption('indentWithTabs',settings.indentWithTabs);ed.setOption('autoCloseBrackets',settings.brackets);ed.setOption('showTrailingSpace',settings.trailing);ed.getWrapperElement().style.fontSize=settings.fontSize+'px';}
     $('minimap').hidden=!settings.minimap;$('wrap-button').setAttribute('aria-pressed',String(settings.wrap));$('map-button').setAttribute('aria-pressed',String(settings.minimap));
     $('indent-status').textContent=`${settings.indentWithTabs?'Tabs':'Spaces'}: ${settings.tabSize}`;$('zoom-status').textContent=Math.round(settings.fontSize/13*100)+'%';
     refreshEditors();scheduleSave();
+  }
+
+  function panelVisible(){return window.innerWidth<=760?document.body.classList.contains('sidebar-mobile-open'):settings.sidebar;}
+  function updateRail(){
+    const visible=panelVisible();
+    document.querySelectorAll('.rail-button[data-panel]').forEach(b=>b.setAttribute('aria-pressed',String(visible&&b.dataset.panel===settings.panel)));
+    document.querySelectorAll('.menu-button[data-action=tools]').forEach(b=>b.setAttribute('aria-pressed',String(visible&&settings.panel==='tools')));
+  }
+  function applyPanels(){
+    $('sidebar').dataset.panel=settings.panel;
+    document.querySelectorAll('[data-side]').forEach(p=>{p.hidden=p.dataset.side!==settings.panel;});
+    updateRail();renderBookmarkPanel();
+  }
+  function showPanel(name,toggle=true){
+    if(!PANELS.includes(name))return;
+    const hide=toggle&&settings.panel===name&&panelVisible();
+    settings.panel=name;
+    if(window.innerWidth<=760)document.body.classList.toggle('sidebar-mobile-open',!hide);else settings.sidebar=!hide;
+    if(name==='tools'&&!hide){toolGroupOpen=activeFile().language==='json'?'json':toolGroupOpen||'file';$('tools-filter').value='';}
+    applySettings();renderToolGroups();
+    if(hide){cm.focus();return;}
+    const panel=document.querySelector(`[data-side="${name}"]`);
+    requestAnimationFrame(()=>(name==='tools'?$('tools-filter'):panel?.querySelector('button,input'))?.focus());
+  }
+  function hidePanel(){if(window.innerWidth<=760)document.body.classList.remove('sidebar-mobile-open');else settings.sidebar=false;applySettings();cm.focus();}
+  let toolGroupOpen=null;
+  function renderToolGroups(){
+    const filter=$('tools-filter');if(!filter)return;
+    const q=filter.value.trim().toLowerCase();let any=false;
+    for(const group of document.querySelectorAll('.tool-group')){
+      const name=group.querySelector('.tool-group-name').textContent.toLowerCase();let shown=0;
+      for(const item of group.querySelectorAll('.tool-item')){const match=!q||name.includes(q)||item.querySelector('.tool-label').textContent.toLowerCase().includes(q);item.hidden=!match;if(match)shown++;}
+      const expanded=q?shown>0:toolGroupOpen===group.dataset.group;
+      group.hidden=!!q&&!shown;group.classList.toggle('open',expanded&&!q);
+      group.querySelector('.tool-group-toggle').setAttribute('aria-expanded',String(expanded));
+      group.querySelector('.tool-list').hidden=!expanded;
+      if(shown)any=true;
+    }
+    const context=document.querySelector('.tool-group[data-group=json] .tool-group-context');if(context)context.hidden=activeFile().language!=='json';
+    $('tools-empty').hidden=!q||any;
+  }
+  function renderBookmarkPanel(){
+    const list=$('bookmark-list');if(!list||settings.panel!=='bookmarks'||!panelVisible())return;
+    const marks=[...new Set(activeFile().bookmarks)].filter(n=>n<cm.lineCount()).sort((a,b)=>a-b);
+    list.innerHTML=marks.length?marks.map(n=>`<div role="listitem"><button class="bookmark-row" data-bookmark-line="${n}"><span class="bookmark-line">${(n+1).toLocaleString()}</span><span class="bookmark-text">${escapeHTML(cm.getLine(n).trim().slice(0,120)||'Empty line')}</span></button></div>`).join(''):`<p class="bookmark-empty">No bookmarks in ${escapeHTML(activeFile().name)} yet.</p>`;
+  }
+  const keyText=text=>isMac?text.replace(/Ctrl/g,'⌘').replace(/Alt/g,'⌥'):text;
+  const TOOL_KEYS={'Alt+KeyP':'pdf-studio','Ctrl+Comma':'settings','Alt+Shift+KeyI':'install-app','Alt+KeyC':'copy-all','Alt+KeyO':'sort','Alt+KeyN':'dedupe','Alt+KeyW':'trim','Ctrl+Backslash':'split','Alt+KeyL':'minimap','Ctrl+Shift+F11':'focus','Alt+Equal':'zoom-in','Alt+Shift+Equal':'zoom-in','Alt+NumpadAdd':'zoom-in','Alt+Minus':'zoom-out','Alt+NumpadSubtract':'zoom-out','Alt+Digit0':'zoom-reset','Alt+Shift+KeyL':'theme','Alt+KeyJ':'format-json','Alt+KeyM':'minify-json','Alt+KeyQ':'stringify-json','Alt+Shift+KeyQ':'destringify-json','Alt+KeyY':'json-preview','Alt+Shift+KeyJ':'schema','Alt+KeyX':'transpose','Alt+KeyA':'mask-ai','F1':'help:guides','Alt+Slash':'help:shortcuts','Alt+Shift+KeyA':'help:about','Alt+Shift+KeyP':'help:privacy','Alt+Shift+KeyU':'help:terms','Alt+Shift+KeyO':'help:licences','Alt+Shift+KeyC':'help:accessibility','Alt+Shift+KeyG':'help:imprint'};
+  function toolShortcut(e){
+    const ctrl=e.ctrlKey||e.metaKey;if(ctrl&&e.altKey)return null;
+    return TOOL_KEYS[(ctrl?'Ctrl+':'')+(e.altKey?'Alt+':'')+(e.shiftKey?'Shift+':'')+e.code]||null;
   }
   function workspaceHasRoom(){if(files.length<100)return true;notify('This workspace supports up to 100 files. Export a backup before closing files.',true);return false;}
   function newFile(){if(!workspaceHasRoom())return;let n=1;while(files.some(f=>f.name===`untitled-${n}.txt`))n++;const f=makeFile(`untitled-${n}.txt`);files.push(f);switchFile(f.id);}
@@ -468,15 +524,13 @@
     const changes={'theme':['theme',e=>e.target.value],'font':['fontSize',e=>Math.max(10,Math.min(24,Number(e.target.value)||13))],'indent':['tabSize',e=>Number(e.target.value)],'tabs':['indentWithTabs',e=>e.target.checked],'wrap':['wrap',e=>e.target.checked],'numbers':['lineNumbers',e=>e.target.checked],'map':['minimap',e=>e.target.checked],'brackets':['brackets',e=>e.target.checked],'trailing':['trailing',e=>e.target.checked]};
     for(const [id,[key,read]] of Object.entries(changes))$('setting-'+id).onchange=e=>{settings[key]=read(e);applySettings();};
   }
-  const shortcutRows=[['New document','Ctrl N'],['Open files','Ctrl O'],['Save to device','Ctrl S'],['Save as','Ctrl Shift S'],['Find / Replace','Ctrl F / Ctrl H'],['Diff checker','Ctrl Alt D'],['Markdown preview','Ctrl Alt M'],['Next / previous match','F3 / Shift F3'],['Go to line','Ctrl G'],['Command palette','Ctrl K'],['Format / indent','Ctrl Shift F'],['Toggle word wrap','Alt Z'],['Duplicate line / selection','Ctrl D'],['Delete line','Ctrl Shift K'],['Toggle comment','Ctrl /'],['Word completion','Ctrl Space'],['Bookmark line','Ctrl F2'],['Next / previous bookmark','F2 / Shift F2'],['Undo / Redo','Ctrl Z / Ctrl Shift Z'],['Next / previous document','Ctrl Alt → / ←'],['Exit focus mode','Esc']];
-  function showShortcuts(){showModal('A few shortcuts to your flow',`<table class="shortcuts-table">${shortcutRows.map(([label,key])=>`<tr><td>${label}</td><td><kbd>${key}</kbd></td></tr>`).join('')}</table><p class="shortcut-note">On Mac, ⌘ replaces Ctrl for common shortcuts. Some browser or system shortcuts may take priority. Every action is also available in the menus.</p>`,[{text:'Got it',className:'primary',action:closeModal}]);}
-  function showAbout(){showModal('About Note Studio Pro',`<div class="about-brand"><img class="about-brand-logo" src="assets/note-studio-pro-logo.png" alt="Note Studio Pro logo"><div class="about-brand-caption"><strong>Note Studio Pro</strong><span class="about-version">VERSION 1.9.0</span></div></div><p>A little space for your notes, code, and next idea. A familiar editing experience, with no installation.</p><div class="about-detail"><strong>Private by design</strong><br>Document contents are processed and stored in this browser. Save updates the selected file in supported browsers. Save As lets you choose a destination. Workspace backups let you move drafts between browsers.</div><div class="about-detail">An independent editor inspired by Notepad++. Native plugins, executable macros, and filesystem-wide search are outside this browser version.<br>Powered by <a href="https://codemirror.net/5/" target="_blank" rel="noopener">CodeMirror 5</a> · <a href="vendor/LICENSE-CodeMirror.txt" target="_blank" rel="noopener">MIT license</a>.</div>`,[{text:'Back to editing',className:'primary',action:closeModal}]);}
   const commands=[
     ['new','New document','Ctrl N','plus'],['open','Open files…','Ctrl O','open'],['save','Save file to device','Ctrl S','save'],['save-as','Save file as…','Ctrl Shift S','save'],['rename','Rename document…','','note'],['duplicate-file','Duplicate document','','note'],['close','Close document','','close'],['close-others','Close other documents','','close'],
-    ['undo','Undo','Ctrl Z','undo'],['redo','Redo','Ctrl Shift Z','redo'],['select-all','Select all','Ctrl A','note'],['mask-ai','Mask for AI','','shield'],['copy-all','Copy all text to clipboard','','copy'],['duplicate-line','Duplicate line / selection','Ctrl D','note'],['delete-line','Delete current line','Ctrl Shift K','note'],['comment','Toggle comment','Ctrl /','code'],['uppercase','Convert to UPPERCASE','Ctrl Shift U','code'],['lowercase','Convert to lowercase','Ctrl U','code'],['read-only','Toggle read-only mode','','shield'],
+    ['undo','Undo','Ctrl Z','undo'],['redo','Redo','Ctrl Shift Z','redo'],['select-all','Select all','Ctrl A','note'],['mask-ai','Mask for AI','Alt A','shield'],['copy-all','Copy all text to clipboard','Alt C','copy'],['duplicate-line','Duplicate line / selection','Ctrl D','note'],['delete-line','Delete current line','Ctrl Shift K','note'],['comment','Toggle comment','Ctrl /','code'],['uppercase','Convert to UPPERCASE','Ctrl Shift U','code'],['lowercase','Convert to lowercase','Ctrl U','code'],['read-only','Toggle read-only mode','','shield'],
     ['find','Find in document','Ctrl F','search'],['replace','Find and replace','Ctrl H','replace'],['diff','Diff checker · compare text & files','Ctrl Alt D','diff'],['find-next','Find next','F3','down'],['find-prev','Find previous','Shift F3','up'],['goto','Go to line…','Ctrl G','right'],['bookmark','Toggle line bookmark','Ctrl F2','bookmark'],['next-bookmark','Next bookmark','F2','bookmark'],['previous-bookmark','Previous bookmark','Shift F2','bookmark'],
-    ['wrap','Toggle word wrap','Alt Z','wrap'],['sidebar','Toggle explorer','','folder'],['minimap','Toggle document map','','map'],['split','Toggle split editor','','split'],['markdown','Markdown preview','Ctrl Alt M','preview'],['fold-all','Fold all code','','code'],['unfold-all','Unfold all code','','code'],['line-numbers','Toggle line numbers','','note'],['focus','Toggle focus mode','','expand'],['theme','Next theme','','sun'],['zoom-in','Increase font size','','plus'],['zoom-out','Decrease font size','','note'],['zoom-reset','Reset font size','','note'],
-    ['auto-language','Auto-detect document language','','code'],['language','Set document language…','','code'],['format','Format / indent code','Ctrl Shift F','code'],['format-json','Format & validate JSON','','code'],['minify-json','Minify JSON','','code'],['stringify-json','Stringify JSON (escape text)','','code'],['destringify-json','Destringify JSON (unescape string)','','code'],['transpose','Data transpose (rows ↔ columns)','','code'],['json-preview','JSON preview & tree','','code'],['schema','Generate JSON Schema / OpenAPI from JSON','','code'],['sort','Sort lines A → Z','','sort'],['sort-desc','Sort lines Z → A','','sort'],['dedupe','Remove duplicate lines','','note'],['trim','Trim trailing spaces','','code'],['remove-empty','Remove empty lines','','note'],['eol','Toggle LF / CRLF line endings','','replace'],['export','Export workspace backup','','save'],['import','Import workspace backup…','','open'],['settings','Editor settings…','','settings'],['shortcuts','Keyboard shortcuts','','keyboard'],['about','About Note Studio Pro','','note']
+    ['wrap','Toggle word wrap','Alt Z','wrap'],['sidebar','Toggle explorer','','folder'],['minimap','Toggle document map','Alt L','map'],['split','Toggle split editor','Ctrl \\','split'],['markdown','Markdown preview','Ctrl Alt M','preview'],['fold-all','Fold all code','','code'],['unfold-all','Unfold all code','','code'],['line-numbers','Toggle line numbers','','note'],['focus','Toggle focus mode','Ctrl Shift F11','expand'],['theme','Next theme','Alt Shift L','sun'],['zoom-in','Increase font size','Alt +','plus'],['zoom-out','Decrease font size','Alt −','note'],['zoom-reset','Reset font size','Alt 0','note'],
+    ['auto-language','Auto-detect document language','','code'],['language','Set document language…','','code'],['format','Format / indent code','Ctrl Shift F','code'],['format-json','Format & validate JSON','Alt J','code'],['minify-json','Minify JSON','Alt M','code'],['stringify-json','Stringify JSON (escape text)','Alt Q','code'],['destringify-json','Destringify JSON (unescape string)','Alt Shift Q','code'],['transpose','Data transpose (rows ↔ columns)','Alt X','code'],['json-preview','JSON preview & tree','Alt Y','code'],['schema','Generate JSON Schema / OpenAPI from JSON','Alt Shift J','code'],['sort','Sort lines A → Z','Alt O','sort'],['sort-desc','Sort lines Z → A','','sort'],['dedupe','Remove duplicate lines','Alt N','note'],['trim','Trim trailing spaces','Alt W','code'],['remove-empty','Remove empty lines','','note'],['eol','Toggle LF / CRLF line endings','','replace'],['export','Export workspace backup','','save'],['import','Import workspace backup…','','open'],['settings','Editor settings…','Ctrl ,','settings'],['shortcuts','Keyboard shortcuts','Alt /','keyboard'],['about','About Note Studio Pro','Alt Shift A','info'],
+    ['tools','Show Tools panel','','tools'],['pdf-studio','Open in PDF Studio','Alt P','note'],['install-app','Install app for offline','Alt Shift I','install'],['help:guides','Help and guides','F1','help'],['help:privacy','Privacy policy','Alt Shift P','shield'],['help:terms','Terms of use','Alt Shift U','doc'],['help:licences','Open-source licences','Alt Shift O','doc'],['help:accessibility','Accessibility statement','Alt Shift C','access'],['help:imprint','Legal notice (imprint)','Alt Shift G','doc']
   ];
   const commandById=id=>commands.find(c=>c[0]===id);
   function showPalette(){
@@ -486,8 +540,9 @@
     $('palette-input').onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();index=(index+(e.key==='ArrowDown'?1:-1)+results.length)%Math.max(1,results.length);render();$('palette-results').querySelector('.selected')?.scrollIntoView({block:'nearest'});}else if(e.key==='Enter'&&results[index]){e.preventDefault();const id=results[index][0];modal.close();dispatch(id);}};
     $('palette-results').onclick=e=>{const item=e.target.closest('[data-command]');if(item){modal.close();dispatch(item.dataset.command);}};if(!modal.open)modal.showModal();requestAnimationFrame(()=>$('palette-input').focus());
   }
-  const menuMap={File:['new','open','save','save-as','-', 'rename','duplicate-file','close','close-others','-','export','import'],Edit:['undo','redo','-','select-all','copy-all','duplicate-line','delete-line','comment','-','uppercase','lowercase','read-only'],Search:['find','replace','find-next','find-prev','-','goto','bookmark','next-bookmark','previous-bookmark'],View:['wrap','line-numbers','minimap','sidebar','split','markdown','focus','-','fold-all','unfold-all','-','theme','zoom-in','zoom-out','zoom-reset'],Language:['auto-language','-',...Object.keys(languages).map(k=>'lang:'+k)],Tools:['mask-ai','diff','transpose','json-preview','schema','-','format','format-json','minify-json','stringify-json','destringify-json','-','sort','sort-desc','dedupe','trim','remove-empty','-','settings'],Help:['shortcuts','about']};
-  $('menus').innerHTML=Object.keys(menuMap).map(name=>`<button class="menu-button" data-menu="${name}" aria-haspopup="menu" aria-expanded="false">${name}</button>`).join('');
+  const menuMap={File:['new','open','save','save-as','-', 'rename','duplicate-file','close','close-others','-','export','import'],Edit:['undo','redo','-','select-all','copy-all','duplicate-line','delete-line','comment','-','uppercase','lowercase','read-only'],Search:['find','replace','find-next','find-prev','-','goto','bookmark','next-bookmark','previous-bookmark'],View:['wrap','line-numbers','minimap','sidebar','split','markdown','focus','-','fold-all','unfold-all','-','theme','zoom-in','zoom-out','zoom-reset'],Language:['auto-language','-',...Object.keys(languages).map(k=>'lang:'+k)],Help:['help:guides','shortcuts','-','about','help:privacy','help:terms','help:licences','help:accessibility','help:imprint']};
+  // Tools opens the grouped Tools panel; the other menus open drop-downs.
+  $('menus').innerHTML=['File','Edit','Search','View','Language','Tools','Help'].map(name=>name==='Tools'?'<button class="menu-button" data-action="tools" aria-controls="sidebar" aria-pressed="false" title="Show the Tools panel">Tools</button>':`<button class="menu-button" data-menu="${name}" aria-haspopup="menu" aria-expanded="false">${name}</button>`).join('');
   function actionChecked(id){return ({wrap:settings.wrap,'line-numbers':settings.lineNumbers,minimap:settings.minimap,sidebar:settings.sidebar,split:!$('secondary-pane').hidden,markdown:markdownPreview.isOpen(),focus:document.body.classList.contains('focus-mode'),theme:false,'read-only':activeFile().readOnly})[id];}
   function closeDropdown(){const d=$('dropdown');d.hidden=true;d.innerHTML='';document.querySelectorAll('[data-menu]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-expanded','false');});}
   function showDropdown(items,anchor,point){
@@ -503,6 +558,7 @@
     const ed=editorForAction();
     jsonPreview?.sync();
     if(jsonPreview&&!jsonPreview.allowed(action))return;
+    if(action.startsWith('help:')){help.open(action.slice(5));return;}
     switch(action){
       case 'new':newFile();break;
       case 'open':chooseFiles();break;
@@ -541,7 +597,10 @@
       case 'wrap':settings.wrap=!settings.wrap;applySettings();break;
       case 'minimap':settings.minimap=!settings.minimap;applySettings();break;
       case 'line-numbers':settings.lineNumbers=!settings.lineNumbers;applySettings();break;
-      case 'sidebar':if(window.innerWidth<=760){document.body.classList.toggle('sidebar-mobile-open');refreshEditors();}else{settings.sidebar=!settings.sidebar;applySettings();}break;
+      case 'sidebar':showPanel('files');break;
+      case 'tools':showPanel('tools');break;
+      case 'pdf-studio':$('pdf-studio-link').click();break;
+      case 'install-app':{const button=$('pwa-install-button');if(button&&!button.hidden)button.click();else notify(button?'Note Studio Pro is already installed on this device.':'Install the app from the web version of Note Studio Pro.');break;}
       case 'split':toggleSplit();break;
       case 'markdown':toggleMarkdown();break;
       case 'fold-all':cm.operation(()=>{for(let i=0;i<cm.lineCount();i++)cm.foldCode({line:i,ch:0},null,'fold');});break;
@@ -567,8 +626,8 @@
       case 'export':exportWorkspace();break;
       case 'import':$('workspace-input').click();break;
       case 'settings':showSettings();break;
-      case 'shortcuts':showShortcuts();break;
-      case 'about':showAbout();break;
+      case 'shortcuts':help.open('shortcuts');break;
+      case 'about':help.open('about');break;
       case 'palette':showPalette();break;
       case 'workspace-menu':showDropdown(['new','open','rename','duplicate-file','close','close-others','-','export','import'],anchor||$('sidebar'));break;
     }
@@ -576,7 +635,11 @@
   let lastFileClick={id:null,time:0};
   document.addEventListener('click',e=>{
     const close=e.target.closest('[data-close]');if(close){e.stopPropagation();closeFile(close.dataset.close);return;}
-    const tab=e.target.closest('[data-file]');if(tab){const id=tab.dataset.file,now=performance.now(),double=lastFileClick.id===id&&now-lastFileClick.time<380;lastFileClick={id,time:double?0:now};switchFile(id);document.body.classList.remove('sidebar-mobile-open');if(double)renameFile(id);return;}
+    const tab=e.target.closest('[data-file]');if(tab){const id=tab.dataset.file,now=performance.now(),double=lastFileClick.id===id&&now-lastFileClick.time<380;lastFileClick={id,time:double?0:now};switchFile(id);document.body.classList.remove('sidebar-mobile-open');updateRail();if(double)renameFile(id);return;}
+    const rail=e.target.closest('[data-panel]');if(rail&&rail.matches('.rail-button')){closeDropdown();showPanel(rail.dataset.panel);return;}
+    if(e.target.closest('[data-panel-hide]')){hidePanel();return;}
+    const groupToggle=e.target.closest('.tool-group-toggle');if(groupToggle){const id=groupToggle.closest('.tool-group').dataset.group;toolGroupOpen=toolGroupOpen===id&&!$('tools-filter').value.trim()?null:id;$('tools-filter').value='';renderToolGroups();return;}
+    const mark=e.target.closest('[data-bookmark-line]');if(mark){const line=Number(mark.dataset.bookmarkLine);cm.setCursor(line,0);cm.scrollIntoView({line,ch:0},100);document.body.classList.remove('sidebar-mobile-open');updateRail();cm.focus();return;}
     const menu=e.target.closest('[data-menu]');if(menu){const was=menu.classList.contains('active');closeDropdown();if(!was){menu.classList.add('active');menu.setAttribute('aria-expanded','true');showDropdown(menuMap[menu.dataset.menu],menu);}return;}
     const action=e.target.closest('[data-action]');if(action){e.preventDefault();closeDropdown();dispatch(action.dataset.action,action);return;}
     if(!e.target.closest('#dropdown'))closeDropdown();
@@ -601,14 +664,21 @@
     const handles=items.map(item=>item.getAsFileSystemHandle?.()?.catch(()=>null));
     Promise.all(handles).then(results=>openFiles(dropped,results.length===dropped.length?results:[]));}});
   window.addEventListener('blur',()=>{dragDepth=0;$('drop-overlay').hidden=true;persist();});
-  window.addEventListener('resize',()=>{closeDropdown();refreshEditors();});
+  window.addEventListener('resize',()=>{closeDropdown();updateRail();refreshEditors();});
   window.addEventListener('note-studio:before-update',event=>{persist();if(storageFailed)event.preventDefault();});
   window.addEventListener('beforeunload',e=>{persist();if(storageFailed&&files.some(isDirty)){e.preventDefault();e.returnValue='';}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();});
   document.addEventListener('keydown',e=>{
     const modifier=e.ctrlKey||e.metaKey,key=e.key.toLowerCase(),inEditor=e.target.closest('.CodeMirror'),input=e.target.matches('input,textarea,select');
     if(e.key==='Escape'&&!$('dropdown').hidden){closeDropdown();e.preventDefault();return;}
-    if($('modal').open||$('diff-dialog').open||$('schema-dialog').open||$('pwa-dialog')?.open)return;
+    const blocked=$('modal').open||$('diff-dialog').open||$('schema-dialog').open||$('transpose-dialog').open||$('pwa-dialog')?.open;
+    const shortcut=toolShortcut(e);
+    if(shortcut&&!blocked&&(!$('help-dialog').open||shortcut.startsWith('help:'))){
+      e.preventDefault();e.stopPropagation();
+      if(jsonPreview&&!jsonPreview.allowed(shortcut)){notify(shortcut==='destringify-json'?'Select a valid JSON string to destringify.':'This JSON tool needs a valid JSON document.');return;}
+      dispatch(shortcut);return;
+    }
+    if(blocked||$('help-dialog').open)return;
     if(modifier&&e.altKey&&key==='d'){e.preventDefault();dispatch('diff');return;}
     if(modifier&&e.altKey&&key==='m'){e.preventDefault();dispatch('markdown');return;}
     if(modifier&&e.altKey&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const n=(files.findIndex(f=>f.id===activeId)+(e.key==='ArrowRight'?1:-1)+files.length)%files.length;switchFile(files[n].id);return;}
@@ -621,9 +691,14 @@
     else if(e.altKey&&key==='z'){e.preventDefault();dispatch('wrap');}
     else if(e.key==='Escape'&&document.body.classList.contains('focus-mode'))dispatch('focus');
   },true);
+  $('tools-filter').addEventListener('input',renderToolGroups);
+  $('tools-filter').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();if(e.target.value){e.target.value='';renderToolGroups();}else hidePanel();}});
+  document.querySelectorAll('.tool-item kbd,.panel-foot kbd,.panel-note kbd,.tools-empty kbd').forEach(k=>{k.textContent=keyText(k.textContent);});
+  if(isMac)document.querySelectorAll('.tool-item[data-action=replace] kbd').forEach(k=>{k.textContent='⌘ ⌥ F';});
+  const help=createNoteHelp({keyText,isMac,tools:()=>[...document.querySelectorAll('.tool-group')].map(g=>({name:g.querySelector('.tool-group-name').textContent,tools:[...g.querySelectorAll('.tool-item')].map(b=>({label:b.querySelector('.tool-label').textContent,key:b.dataset.key}))})),onClose:()=>cm.focus()});
   renderFiles();renderBookmarks();applySettings();updateStatus();persist();jsonPreview.sync();
   if(restoringIssue)notify('The previous browser session could not be restored. Import a workspace backup if you have one.',true);
-  if(/Mac|iPhone|iPad/.test(navigator.platform)){
+  if(isMac){
     document.querySelector('.command-trigger kbd').textContent='⌘ K';
   }
   try {

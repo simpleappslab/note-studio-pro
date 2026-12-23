@@ -90,6 +90,8 @@ html:is([data-theme=dark],[data-theme=contrast]) .st-for-light,html:not([data-th
 .st-duo h2{font-size:clamp(24px,2.4vw,30px);margin:28px 0 10px}
 .st-duo p{color:var(--muted);max-width:52ch;min-height:4.7em}
 .st-duo .st-button{margin-top:20px}
+.st-duo-single>div{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:56px}
+.st-duo-single .st-shot{grid-row:1/5}.st-duo-single h2{align-self:end}.st-duo-single p{min-height:0}.st-duo-single .st-button{justify-self:start;align-self:start}
 
 .st-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 56px}
 .st-more-head{grid-column:1/-1}
@@ -138,6 +140,7 @@ body[data-theme=contrast] :is(.st-mast,.st-section,.st-foot){border-bottom:1px s
   .st-bench-foot{flex-direction:column;align-items:flex-start}
   .st-lead,.st-faq{grid-template-columns:minmax(0,1fr)}.st-lead .st-button{grid-column:1}
   .st-duo{grid-template-columns:minmax(0,1fr);gap:72px;margin-top:80px}.st-duo p{min-height:0}
+  .st-duo-single>div{display:block}
   .st-more,.st-privacy dl{gap:36px 40px}
   .st-more{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .st-privacy dl{grid-template-columns:minmax(0,1fr)}

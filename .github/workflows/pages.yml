@@ -34,16 +34,6 @@ jobs:
         run: |
           node scripts/stage-note-site.mjs
           node scripts/build-pwa.mjs note-site
-      - name: Verify standalone PDF Studio is live
-        run: |
-          node --input-type=module <<'JS'
-          const response = await fetch('https://simpleappslab.github.io/PdfStudioPro/', {
-            signal: AbortSignal.timeout(15000),
-          });
-          if (!response.ok || !(await response.text()).includes('<title>AllNote PDF Studio</title>')) {
-            throw new Error('Standalone PDF Studio is unavailable');
-          }
-          JS
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

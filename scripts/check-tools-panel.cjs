@@ -56,8 +56,14 @@ test('Help & About pages stay local and mark details the maker must fill in',()=
   for(const marker of ['YOUR NAME','CONTACT EMAIL','COUNTRY','EFFECTIVE DATE'])assert.ok(help.includes(`fill('${marker}')`),'Missing placeholder '+marker);
   assert.ok(html.includes('<script defer src="help.js"></script>')&&html.includes('<link rel="stylesheet" href="workspace.css">'));
 });
-test('the PDF Studio link keeps the markup that the Notes site build rewrites',()=>{
-  const stage=fs.readFileSync(path.join(__dirname,'stage-note-site.mjs'),'utf8');
-  const original=stage.match(/const original = '([^']+)';/)[1];
-  assert.ok(html.includes(original));
+test('the public site build removes every PDF Studio entry and keeps the other tools',async()=>{
+  const {withoutPdfStudio}=await import('./stage-note-site.mjs');
+  const page=withoutPdfStudio('index.html',html),script=withoutPdfStudio('app.js',app),pages=withoutPdfStudio('help.js',help);
+  for(const text of [page,script,pages])assert.doesNotMatch(text,/pdf/i);
+  const actions=text=>[...text.matchAll(/<button class="tool-item" data-action="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(actions(page),actions(html).filter(action=>action!=='pdf-studio'));
+  const count=text=>Number(text.match(/tool-group-name">File<\/span><span class="tool-group-count">(\d+)/)[1]);
+  assert.equal(count(page),count(html)-1);
+  for(const text of [script,pages])new Function(text);
+  assert.throws(()=>withoutPdfStudio('app.js',script),/markup changed/);
 });

@@ -100,6 +100,8 @@ function webp(name, png) {
     for (const name of ['customer', 'items']) await page.locator('#json-preview-tree summary', {hasText: name}).first().click();
     await page.mouse.move(2, 2);
     await page.waitForTimeout(3600);
+    // The public site has no PDF Studio, so its picture should not show the link.
+    await page.addStyleTag({content: '#pdf-studio-link{display:none!important}'});
     webp('json-' + scheme, await page.screenshot());
 
     await page.setViewportSize({width: 1050, height: 700});

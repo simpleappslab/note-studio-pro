@@ -110,6 +110,8 @@ test('Notes toolbar, PDF thumbnails and drag organization preserve the document 
   await page.goto('/#editor');
   await expect(page.locator('.CodeMirror').first()).toBeVisible();
   await page.getByRole('link', {name: 'PDF Studio'}).click();
+  // Wait for the new page, or open() can turn off the native file picker on the page being left.
+  await expect(page.locator('#pdf-app')).toHaveAttribute('aria-busy', 'false');
   await openReady(page, await fixture());
   await expect.poll(async () => page.locator('#pages canvas').first().evaluate(canvas =>
     canvas.getContext('2d').getImageData(3, 3, 1, 1).data[3])).toBe(255);

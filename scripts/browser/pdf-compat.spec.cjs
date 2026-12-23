@@ -5,7 +5,7 @@ const {readFileSync} = require('node:fs');
 test('PDF web viewer and password export work on the configured browser engine', async ({page}) => {
   const doc = await PDFDocument.create();
   doc.addPage([400, 500]).drawText('Browser compatibility PDF');
-  await page.goto('/');
+  await page.goto('/#editor');
   await page.getByRole('link', {name: 'PDF Studio'}).click();
   await expect(page.locator('#pdf-app')).toHaveAttribute('aria-busy', 'false');
   await page.evaluate(() => { window.showOpenFilePicker = undefined; window.showSaveFilePicker = undefined; });

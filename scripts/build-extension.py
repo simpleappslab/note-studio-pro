@@ -19,8 +19,8 @@ shutil.copytree(source / 'assets', build / 'assets', dirs_exist_ok=True)
 
 csp = "script-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self';"
 html = (build / 'index.html').read_text()
-html = html.replace('<title>Note Studio Pro · Browser workspace</title>', '<title>Note Studio Pro</title>')
-for section in ['HEAD','SCRIPT','HEADER','DIALOG']:
+html = html.replace('<title>Note Studio Pro: private text, JSON and log editor in your browser</title>', '<title>Note Studio Pro</title>')
+for section in ['HEAD','SCRIPT','HEADER','DIALOG','START']:
     html = re.sub(r'<!-- PWA_' + section + r'_START -->.*?<!-- PWA_' + section + r'_END -->', '', html, flags=re.S)
 html = html.replace('WEB WORKSPACE', 'CHROME EXTENSION').replace('Local workspace', 'Offline workspace')
 html = html.replace('<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="viewport" content="width=device-width,initial-scale=1">\n  <meta http-equiv="Content-Security-Policy" content="' + csp + '">')

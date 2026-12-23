@@ -41,7 +41,7 @@
   const docs=new Map();
   const languageTimers=new Map();
   const search={case:false,word:false,regex:false,matches:[],index:-1,marks:[],current:null};
-  let jsonPreview=null;
+  let jsonPreview=null;let startPage=null;const startTitle=document.title;
   const activeFile=()=>files.find(f=>f.id===activeId);
   const isDirty=f=>f.content!==f.savedContent;
   const editorForAction=()=>activeEditor===secondary && secondary && !$('secondary-pane').hidden ? secondary : cm;
@@ -127,7 +127,7 @@
     $('eol-status').textContent=f.eol;
     $('readonly-label').textContent=f.readOnly?'Read only':'Editable';
     $('editor-footnote').querySelector('span:last-child').textContent=isDirty(f)?'Local draft · Changes pending on device':'Less setup. More flow.';
-    document.title=`${isDirty(f)?'• ':''}${f.name} — Note Studio Pro`;
+    document.title=startPage?.isOpen()?startTitle:`${isDirty(f)?'• ':''}${f.name} — Note Studio Pro`;
     renderBookmarkPanel();renderToolGroups();
   }
   function fileType(f){const l=languages[f.language];return `<span class="file-type ${l.ext}" aria-hidden="true">${escapeHTML(l.glyph)}</span>`;}
@@ -307,6 +307,7 @@
       if(file.size>MAX_FILE){notify(`${file.name} is larger than the 5 MB file limit.`,true);continue;}
       try{const content=await file.text();if(content.includes('\u0000')){notify(`${file.name} looks like a binary or UTF-16 file. Open UTF-8 text files here.`,true);continue;}const f=makeFile(file.name,content);if(handles[index])linkFile(f,handles[index]);files.push(f);switchFile(f.id);opened++;}catch{notify(`Could not read ${file.name}.`,true);}
     }
+    if(opened)startPage?.close();
     if(opened)notify(`${opened} ${opened===1?'file':'files'} opened. Drafts stay in this browser.`);$('file-input').value='';
   }
   function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';(document.querySelector('dialog[open]')||document.body).append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
@@ -540,7 +541,9 @@
     $('palette-input').onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();index=(index+(e.key==='ArrowDown'?1:-1)+results.length)%Math.max(1,results.length);render();$('palette-results').querySelector('.selected')?.scrollIntoView({block:'nearest'});}else if(e.key==='Enter'&&results[index]){e.preventDefault();const id=results[index][0];modal.close();dispatch(id);}};
     $('palette-results').onclick=e=>{const item=e.target.closest('[data-command]');if(item){modal.close();dispatch(item.dataset.command);}};if(!modal.open)modal.showModal();requestAnimationFrame(()=>$('palette-input').focus());
   }
-  const menuMap={File:['new','open','save','save-as','-', 'rename','duplicate-file','close','close-others','-','export','import'],Edit:['undo','redo','-','select-all','copy-all','duplicate-line','delete-line','comment','-','uppercase','lowercase','read-only'],Search:['find','replace','find-next','find-prev','-','goto','bookmark','next-bookmark','previous-bookmark'],View:['wrap','line-numbers','minimap','sidebar','split','markdown','focus','-','fold-all','unfold-all','-','theme','zoom-in','zoom-out','zoom-reset'],Language:['auto-language','-',...Object.keys(languages).map(k=>'lang:'+k)],Help:['help:guides','shortcuts','-','about','help:privacy','help:terms','help:licences','help:accessibility','help:imprint']};
+  const webPage=['http:','https:'].includes(location.protocol)&&!!$('start');
+  if(webPage)commands.push(['start','Start page','','note']);
+  const menuMap={File:['new','open','save','save-as','-', 'rename','duplicate-file','close','close-others','-','export','import'],Edit:['undo','redo','-','select-all','copy-all','duplicate-line','delete-line','comment','-','uppercase','lowercase','read-only'],Search:['find','replace','find-next','find-prev','-','goto','bookmark','next-bookmark','previous-bookmark'],View:['wrap','line-numbers','minimap','sidebar','split','markdown','focus','-','fold-all','unfold-all','-','theme','zoom-in','zoom-out','zoom-reset'],Language:['auto-language','-',...Object.keys(languages).map(k=>'lang:'+k)],Help:[...(webPage?['start']:[]),'help:guides','shortcuts','-','about','help:privacy','help:terms','help:licences','help:accessibility','help:imprint']};
   // Tools opens the grouped Tools panel; the other menus open drop-downs.
   $('menus').innerHTML=['File','Edit','Search','View','Language','Tools','Help'].map(name=>name==='Tools'?'<button class="menu-button" data-action="tools" aria-controls="sidebar" aria-pressed="false" title="Show the Tools panel">Tools</button>':`<button class="menu-button" data-menu="${name}" aria-haspopup="menu" aria-expanded="false">${name}</button>`).join('');
   function actionChecked(id){return ({wrap:settings.wrap,'line-numbers':settings.lineNumbers,minimap:settings.minimap,sidebar:settings.sidebar,split:!$('secondary-pane').hidden,markdown:markdownPreview.isOpen(),focus:document.body.classList.contains('focus-mode'),theme:false,'read-only':activeFile().readOnly})[id];}
@@ -554,7 +557,10 @@
   $('dropdown').onkeydown=e=>{const buttons=[...$('dropdown').querySelectorAll('button')],i=buttons.indexOf(document.activeElement);if(e.key==='Escape'){closeDropdown();cm.focus();}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();buttons[(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length]?.focus();}};
   function setLanguage(lang){if(!languages[lang])return;activeFile().languageAuto=false;clearTimeout(languageTimers.get(activeId));languageTimers.delete(activeId);activeFile().language=lang;cm.setOption('mode',languages[lang].mode);secondary?.setOption('mode',languages[lang].mode);renderFiles();persist();cm.focus();}
   function setReadOnly(){const f=activeFile();f.readOnly=!f.readOnly;cm.setOption('readOnly',f.readOnly);secondary?.setOption('readOnly',f.readOnly);renderFiles();persist();notify(f.readOnly?'Document is now read only.':'Document is editable.');}
+  const overStart=action=>action.startsWith('help:')||['diff','schema','pdf-studio','install-app','theme','shortcuts','about','start'].includes(action);
   function dispatch(action,anchor){
+    // Dialogs open over the start page; everything else works on a document, so it goes to the editor first.
+    if(startPage?.isOpen()){if(action==='schema'){const json=files.find(f=>f.language==='json');if(json)switchFile(json.id,false);schemaGenerator.open();return;}if(!overStart(action))startPage.close();}
     const ed=editorForAction();
     jsonPreview?.sync();
     if(jsonPreview&&!jsonPreview.allowed(action))return;
@@ -628,6 +634,7 @@
       case 'settings':showSettings();break;
       case 'shortcuts':help.open('shortcuts');break;
       case 'about':help.open('about');break;
+      case 'start':startPage?.open();break;
       case 'palette':showPalette();break;
       case 'workspace-menu':showDropdown(['new','open','rename','duplicate-file','close','close-others','-','export','import'],anchor||$('sidebar'));break;
     }
@@ -673,6 +680,7 @@
     if(e.key==='Escape'&&!$('dropdown').hidden){closeDropdown();e.preventDefault();return;}
     const blocked=$('modal').open||$('diff-dialog').open||$('schema-dialog').open||$('transpose-dialog').open||$('pwa-dialog')?.open;
     const shortcut=toolShortcut(e);
+    if(startPage?.isOpen()&&!blocked&&!$('help-dialog').open&&!(shortcut?overStart(shortcut):modifier&&!e.altKey&&['n','o','k'].includes(key)))return;
     if(shortcut&&!blocked&&(!$('help-dialog').open||shortcut.startsWith('help:'))){
       e.preventDefault();e.stopPropagation();
       if(jsonPreview&&!jsonPreview.allowed(shortcut)){notify(shortcut==='destringify-json'?'Select a valid JSON string to destringify.':'This JSON tool needs a valid JSON document.');return;}
@@ -696,6 +704,13 @@
   document.querySelectorAll('.tool-item kbd,.panel-foot kbd,.panel-note kbd,.tools-empty kbd').forEach(k=>{k.textContent=keyText(k.textContent);});
   if(isMac)document.querySelectorAll('.tool-item[data-action=replace] kbd').forEach(k=>{k.textContent='⌘ ⌥ F';});
   const help=createNoteHelp({keyText,isMac,tools:()=>[...document.querySelectorAll('.tool-group')].map(g=>({name:g.querySelector('.tool-group-name').textContent,tools:[...g.querySelectorAll('.tool-item')].map(b=>({label:b.querySelector('.tool-label').textContent,key:b.dataset.key}))})),onClose:()=>cm.focus()});
+  if(webPage)startPage=window.createNoteStart?.({
+    openDocument:(text,name)=>{if(!workspaceHasRoom())return false;let n=1;while(files.some(f=>f.name===`pasted-${n}.txt`))n++;const file=makeFile(name||`pasted-${n}.txt`,text,{savedContent:''});files.push(file);switchFile(file.id,false);return true;},
+    dispatch,copyText:text=>copyText(text,$('start')),notify,languageLabel:key=>languages[key]?.label||'Plain text',
+    onOpen:()=>{closeDropdown();document.title=startTitle;},
+    onClose:()=>{renderFiles();refreshEditors();cm.focus();}
+  })||null;
+  document.querySelectorAll('#start [data-key]').forEach(k=>{k.textContent=keyText(k.textContent);});
   renderFiles();renderBookmarks();applySettings();updateStatus();persist();jsonPreview.sync();
   if(restoringIssue)notify('The previous browser session could not be restored. Import a workspace backup if you have one.',true);
   if(isMac){

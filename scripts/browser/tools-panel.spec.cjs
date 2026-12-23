@@ -9,7 +9,7 @@ const shots = (info) => {
 };
 
 async function openEditor(page) {
-  await page.goto('/');
+  await page.goto('/#editor');
   await expect(page.locator('#editor .CodeMirror')).toBeVisible();
   await page.locator('#editor .CodeMirror').click();
 }
@@ -121,7 +121,7 @@ test('all five themes render the Tools panel', async ({page}, info) => {
 
 test('phone layout keeps the rail and opens panels over the editor', async ({page}, info) => {
   await page.setViewportSize({width: 390, height: 844});
-  await page.goto('/');
+  await page.goto('/#editor');
   await expect(page.locator('.rail')).toBeVisible();
   await page.locator('.rail').getByRole('button', {name: 'Tools'}).click();
   await expect(page.locator('[data-side=tools]')).toBeVisible();

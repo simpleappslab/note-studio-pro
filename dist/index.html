@@ -5,10 +5,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="note-studio-build" content="1.9.0-1d8f5083587fc8cd">
+  <meta name="note-studio-build" content="1.9.0-40b2617ffe3f032a">
   <meta name="theme-color" content="#f6f8fa">
-  <meta name="description" content="Your text and code, in one quiet workspace. Note Studio Pro: a private browser editor for text, code, JSON and Markdown.">
-  <title>Note Studio Pro · Browser workspace</title>
+  <meta name="description" content="Paste it here, it stays here. Hide customer details before you ask an AI, format JSON, compare files and edit text in your browser. No account, no upload.">
+  <title>Note Studio Pro: private text, JSON and log editor in your browser</title>
   <link rel="icon" type="image/png" href="assets/icon32.png">
   <link rel="stylesheet" href="vendor/editor.css">
   <link rel="stylesheet" href="styles.css">
@@ -23,6 +23,21 @@
   <link rel="manifest" href="app.webmanifest">
   <link rel="apple-touch-icon" href="assets/pwa-icon-180.png">
   <link rel="stylesheet" href="pwa.css">
+  <link rel="canonical" href="https://simpleappslab.github.io/note-studio-pro/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Note Studio Pro">
+  <meta property="og:url" content="https://simpleappslab.github.io/note-studio-pro/">
+  <meta property="og:title" content="Paste it here. It stays here.">
+  <meta property="og:description" content="A text, JSON and log editor that runs inside your browser. Hide customer details before you ask an AI. Nothing you paste is uploaded.">
+  <meta property="og:image" content="https://simpleappslab.github.io/note-studio-pro/assets/start/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Note Studio Pro masking the private details in a support log">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Note Studio Pro","url":"https://simpleappslab.github.io/note-studio-pro/","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Windows, macOS","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <link rel="preload" href="vendor/fonts/recursive-latin-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="start.css">
+  <script src="start-boot.js"></script>
   <!-- PWA_HEAD_END -->
   <script defer src="vendor/editor.js"></script>
   <script defer src="occurrence-highlight.js"></script>
@@ -41,6 +56,10 @@
   <script defer src="markdown-preview.js"></script>
   <script defer src="pi-mask.js"></script>
   <script defer src="help.js"></script>
+  <!-- PWA_SCRIPT_START -->
+  <script defer src="start-core.js"></script>
+  <script defer src="start.js"></script>
+  <!-- PWA_SCRIPT_END -->
   <script defer src="app.js"></script>
   <!-- PWA_SCRIPT_START -->
   <script defer src="pwa.js"></script>
@@ -95,9 +114,149 @@
   <symbol id="i-view" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v10"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
 </defs></svg>
+<!-- PWA_START_START -->
+<div class="start" id="start" tabindex="-1">
+  <header class="st-mast">
+    <div class="st-wrap st-bar">
+      <span class="st-brand"><img src="assets/pwa-icon-192.png" alt="" width="34" height="34">Note Studio Pro</span>
+      <nav class="st-nav" aria-label="On this page"><a href="#st-tools">Tools</a><a href="#st-privacy">Privacy</a><a href="#st-get">Download</a></nav>
+      <button class="st-button st-button-quiet" type="button" data-start-open>Open the editor</button>
+    </div>
+  </header>
+  <main>
+    <section class="st-hero" aria-labelledby="st-title">
+      <div class="st-wrap">
+        <div class="st-pitch">
+          <h1 id="st-title">Paste it here. <br>It stays here.</h1>
+          <div class="st-pitch-side">
+            <p>Note Studio Pro is a text and code editor that runs inside your browser. Hide customer details before you ask an AI, untangle JSON, compare two files. Nothing you paste is uploaded.</p>
+            <div class="st-actions"><button class="st-button st-button-main" type="button" data-start-open>Open the editor</button><a class="st-textlink" href="#st-get">Get it for Windows or Mac</a></div>
+          </div>
+        </div>
+        <div class="st-bench" role="group" aria-label="Try it with your own text">
+          <div class="st-samples" role="group" aria-label="Examples">
+            <button type="button" data-sample="log" aria-pressed="true">support.log</button>
+            <button type="button" data-sample="json" aria-pressed="false">order.json</button>
+            <button type="button" data-sample="table" aria-pressed="false">sales.csv</button>
+            <button type="button" data-sample="own" aria-pressed="false">Use your own text</button>
+          </div>
+          <div class="st-panes">
+            <div class="st-pane">
+              <label class="st-pane-title" for="st-input">Your text</label>
+              <textarea id="st-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a log, some JSON, a table or any text.">2026-12-21 09:14:02 ERROR checkout failed
+name=Priya Nair email=priya.nair@example.com
+phone=202-555-0134 customer_id=CUS-88214
+authorization: Bearer demo.8fK2mQ9xLw.token
+retry 3 of 3, gateway timeout after 30000 ms</textarea>
+            </div>
+            <div class="st-pane st-pane-result">
+              <div class="st-pane-title"><span id="st-result-title" role="status">What the editor does with it</span><span class="st-views" id="st-views" role="group" aria-label="Result view"></span></div>
+              <div class="st-output" id="st-output" tabindex="0" role="region" aria-label="Result"></div>
+            </div>
+          </div>
+          <div class="st-bench-foot">
+            <p id="st-note"></p>
+            <div class="st-bench-actions" id="st-bench-actions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-section" id="st-tools" aria-labelledby="st-tools-title">
+      <div class="st-wrap">
+        <div class="st-lead">
+          <h2 id="st-tools-title">See exactly what changed</h2>
+          <p>Put two versions side by side, step through each difference and copy the lines you want across. Works with open tabs, files or pasted text, up to 100,000 lines a side. Export the result as a patch.</p>
+          <button class="st-button st-button-line" type="button" data-start-run="diff">Compare two texts</button>
+        </div>
+        <figure class="st-shot"><img class="st-for-light" src="assets/start/compare-light.webp" width="1814" height="944" loading="lazy" alt="The diff checker with an old and a new version of a JavaScript file. Removed lines are red, added lines are green, and arrows copy a change across."><img class="st-for-dark" src="assets/start/compare-dark.webp" width="1814" height="944" loading="lazy" alt="The diff checker in the dark theme, with an old and a new version of a JavaScript file."></figure>
+      </div>
+      <div class="st-wrap st-duo">
+        <div>
+          <figure class="st-shot"><img class="st-for-light" src="assets/start/json-light.webp" width="1680" height="1120" loading="lazy" alt="An order in JSON shown as a tree that opens and closes, beside the list of open files."><img class="st-for-dark" src="assets/start/json-dark.webp" width="1680" height="1120" loading="lazy" alt="An order in JSON shown as a tree in the dark theme."></figure>
+          <h2>Read JSON without squinting</h2>
+          <p>Browse it as a tree or a grid, format or minify it, and turn an example into a JSON Schema or OpenAPI file. Long numbers in the tree keep every digit.</p>
+          <button class="st-button st-button-line" type="button" data-start-run="schema">Make a schema from JSON</button>
+        </div>
+        <div>
+          <figure class="st-shot"><img class="st-for-light" src="assets/start/pdf-light.webp" width="1680" height="1120" loading="lazy" alt="PDF Studio with a three-page agreement open, page thumbnails on the left and markup tools on the right."><img class="st-for-dark" src="assets/start/pdf-dark.webp" width="1680" height="1120" loading="lazy" alt="PDF Studio in the dark theme with a three-page agreement open."></figure>
+          <h2>Finish the PDF too</h2>
+          <p>PDF Studio signs, reorders, merges, compresses and password-protects PDFs. It also reads scanned pages in English and Hindi, on your device.</p>
+          <button class="st-button st-button-line" type="button" data-start-run="pdf-studio">Open PDF Studio</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-section st-section-tint" aria-labelledby="st-more-title">
+      <div class="st-wrap st-more">
+        <div class="st-more-head"><h2 id="st-more-title">Everything else is one shortcut away</h2><p>In the editor, press <kbd data-key>Ctrl K</kbd> and type what you want to do.</p></div>
+        <div><h3>Tidy text</h3><ul><li>Sort lines <kbd data-key>Alt O</kbd></li><li>Remove duplicate lines <kbd data-key>Alt N</kbd></li><li>Trim trailing spaces <kbd data-key>Alt W</kbd></li><li>Find and replace, with regex <kbd data-key>Ctrl H</kbd></li></ul></div>
+        <div><h3>Work with data</h3><ul><li>Format JSON <kbd data-key>Alt J</kbd></li><li>Minify JSON <kbd data-key>Alt M</kbd></li><li>Swap rows and columns <kbd data-key>Alt X</kbd></li><li>Escape text as a JSON string <kbd data-key>Alt Q</kbd></li></ul></div>
+        <div><h3>Write and read</h3><ul><li>Preview Markdown as you type <kbd data-key>Ctrl Alt M</kbd></li><li>Split the editor <kbd data-key>Ctrl \</kbd></li><li>Bookmark a line <kbd data-key>Ctrl F2</kbd></li><li>Hide everything but the text <kbd data-key>Ctrl Shift F11</kbd></li></ul></div>
+      </div>
+    </section>
+
+    <section class="st-section" aria-labelledby="st-theme-title">
+      <div class="st-wrap">
+        <div class="st-lead st-lead-short"><h2 id="st-theme-title">Pick your light</h2><p>Choose a theme and this page changes with it. The editor remembers your choice.</p></div>
+        <div class="st-themes" role="group" aria-label="Theme">
+          <button type="button" class="st-theme" data-theme-pick="light" aria-pressed="false"><span class="st-theme-page" data-look="light" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Light</button>
+          <button type="button" class="st-theme" data-theme-pick="dark" aria-pressed="false"><span class="st-theme-page" data-look="dark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Dark</button>
+          <button type="button" class="st-theme" data-theme-pick="contrast" aria-pressed="false"><span class="st-theme-page" data-look="contrast" aria-hidden="true"><i></i><i></i><i></i><i></i></span>High contrast</button>
+          <button type="button" class="st-theme" data-theme-pick="paper" aria-pressed="false"><span class="st-theme-page" data-look="paper" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Paper</button>
+          <button type="button" class="st-theme" data-theme-pick="ocean" aria-pressed="false"><span class="st-theme-page" data-look="ocean" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Ocean</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-section st-privacy" id="st-privacy" aria-labelledby="st-privacy-title">
+      <div class="st-wrap">
+        <h2 id="st-privacy-title">Don’t take our word for it</h2>
+        <dl>
+          <div><dt>Turn off your Wi-Fi</dt><dd>Once the editor says “Available offline”, disconnect. Editing, masking, comparing and JSON tools all keep working.</dd></div>
+          <div><dt>Watch the network tab</dt><dd>Open your browser’s developer tools and paste something. This page’s security policy stops its code from sending data to any other site.</dd></div>
+          <div><dt>Read the code</dt><dd>The source is public, so you or your security team can check it. <a href="https://github.com/simpleappslab/note-studio-pro" target="_blank" rel="noopener noreferrer">See it on GitHub</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="st-section" id="st-get" aria-labelledby="st-get-title">
+      <div class="st-wrap st-get">
+        <div class="st-lead"><h2 id="st-get-title">Use it in a tab, or keep it on your computer</h2><p>No account or subscription. The browser version always has the newest features, and the installers are version 1.9.0.</p></div>
+        <ul class="st-ways">
+          <li><div><strong>In this browser</strong><span>Nothing to install. Your drafts are saved in this browser.</span></div><button class="st-button st-button-main" type="button" data-start-open>Open the editor</button></li>
+          <li id="st-way-install"><div><strong>As an app from your browser</strong><span>Opens in its own window and works offline. Chrome, Edge, or Safari on a Mac.</span></div><button class="st-button st-button-line" type="button" data-start-install>Install app</button></li>
+          <li><div><strong>Windows</strong><span>Installer for 64-bit Windows, 131 MB.</span></div><a class="st-button st-button-line" href="https://github.com/simpleappslab/note-studio-pro/releases/download/v1.9.0/Note-Studio-Pro-1.9.0-win-x64.exe">Download for Windows</a></li>
+          <li><div><strong>Mac</strong><span>Disk image, about 135 MB. It isn’t notarized by Apple, so macOS asks you to confirm the first time you open it.</span></div><span class="st-pair"><a class="st-button st-button-line" href="https://github.com/simpleappslab/note-studio-pro/releases/download/v1.9.0/Note-Studio-Pro-1.9.0-mac-arm64.dmg">Apple silicon</a><a class="st-button st-button-line" href="https://github.com/simpleappslab/note-studio-pro/releases/download/v1.9.0/Note-Studio-Pro-1.9.0-mac-x64.dmg">Intel</a></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="st-section st-section-tint" aria-labelledby="st-faq-title">
+      <div class="st-wrap st-faq">
+        <h2 id="st-faq-title">Before you paste something important</h2>
+        <div>
+          <details><summary>Does masking catch everything?</summary><p>No. It finds emails, phone numbers, common ID formats, tokens, and values next to field names such as “name” or “password”. A name in the middle of a sentence can slip through, so read the result before you share it. You can add your own field names in the editor.</p></details>
+          <details><summary>Can I lose my work?</summary><p>Drafts are saved in this browser as you type and are there when you come back. Clearing site data or using a private window removes them. Save files to your computer, or use File, then Export workspace, to keep a copy.</p></details>
+          <details><summary>What does the website itself see?</summary><p>The page is hosted on GitHub Pages, which receives an ordinary request when the page loads, like any website. Your text isn’t part of that request.</p></details>
+          <details><summary>How big can a file be?</summary><p>Up to 5 MB each, with up to 100 files open. Files need to be plain text saved as UTF-8.</p></details>
+          <details><summary>Is this Notepad++?</summary><p>No. It’s an independent editor inspired by it, with no connection to the Notepad++ project. It doesn’t run Notepad++ plugins.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="st-foot">
+    <div class="st-wrap">
+      <p class="st-foot-line">Paste it here. <br>It stays here.</p>
+      <button class="st-button st-button-main" type="button" data-start-open>Open the editor</button>
+      <nav aria-label="Help and source"><button type="button" data-start-run="help:guides">Help and guides</button><button type="button" data-start-run="help:shortcuts">Keyboard shortcuts</button><a href="https://github.com/simpleappslab/note-studio-pro/releases" target="_blank" rel="noopener noreferrer">All downloads</a><a href="https://github.com/simpleappslab/note-studio-pro" target="_blank" rel="noopener noreferrer">Source code</a></nav>
+    </div>
+  </footer>
+</div>
+<!-- PWA_START_END -->
 <div id="app">
   <header class="titlebar">
-    <a class="brand" href="#" aria-label="About Note Studio Pro" data-action="about"><span class="brand-mark"><img src="assets/note-studio-pro-mark.png" alt="" width="38" height="38"></span><span class="brand-title">Note Studio <span class="brand-tier">PRO</span></span><span class="web-badge">WEB WORKSPACE</span></a>
+    <a class="brand" href="#" aria-label="About Note Studio Pro" data-action="about"><span class="brand-mark"><img src="assets/note-studio-pro-mark-112.png" alt="" width="38" height="38"></span><span class="brand-title">Note Studio <span class="brand-tier">PRO</span></span><span class="web-badge">WEB WORKSPACE</span></a>
     <button class="command-trigger" data-action="palette"><svg><use href="#i-search"/></svg><span>Search tools and commands…</span><kbd>Ctrl K</kbd></button>
     <div class="title-actions"><!-- PWA_HEADER_START --><button class="pwa-status" id="pwa-status" type="button" aria-label="Offline availability" title="Offline availability"><span class="pwa-status-dot" aria-hidden="true"></span><span id="pwa-status-label" aria-live="polite">Preparing offline…</span></button><button class="install-app-button" id="pwa-install-button" type="button" aria-label="Install Note Studio Pro"><svg aria-hidden="true"><use href="#i-install"/></svg><span>Install app</span></button><!-- PWA_HEADER_END --><button class="icon-btn" data-action="shortcuts" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><svg><use href="#i-keyboard"/></svg></button><button class="mask-launch" data-action="mask-ai" title="Review and copy masked logs" aria-label="Mask for AI"><svg><use href="#i-shield"/></svg><span>Mask for AI</span></button></div>
   </header>

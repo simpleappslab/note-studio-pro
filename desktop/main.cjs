@@ -8,22 +8,30 @@ protocol.registerSchemesAsPrivileged([
   { scheme, privileges: { standard: true, secure: true, supportFetchAPI: true } },
 ]);
 
-function createWindow() {
-  const window = new BrowserWindow({
-    width: 1360,
-    height: 900,
-    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
-  });
-
-  window.webContents.on('will-navigate', (event, url) => {
+// These rules cover every window, including the ones that links open.
+app.on('web-contents-created', (_event, contents) => {
+  const stayInApp = (event, url) => {
     if (!url.startsWith(appUrl + '/')) event.preventDefault();
-  });
-  window.webContents.setWindowOpenHandler(({ url }) => {
+  };
+  contents.on('will-navigate', stayInApp);
+  contents.on('will-redirect', stayInApp);
+  contents.setWindowOpenHandler(({ url }) => {
     // Web-app links initially open in a separate desktop window.
     if (url.startsWith(appUrl + '/')) return { action: 'allow' };
     const target = new URL(url);
     if (target.protocol === 'https:') void shell.openExternal(target.href).catch(console.error);
     return { action: 'deny' };
+  });
+});
+
+// Used for saving to an opened file and for copying text. Everything else is refused.
+const allowedChecks = new Set(['fileSystem', 'clipboard-sanitized-write']);
+
+function createWindow() {
+  const window = new BrowserWindow({
+    width: 1360,
+    height: 900,
+    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
   });
 
   window.loadURL(appUrl + '/').catch(error => {
@@ -61,6 +69,7 @@ app.whenReady().then(() => {
     }],
   });
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
+  session.defaultSession.setPermissionCheckHandler((_contents, permission) => allowedChecks.has(permission));
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();

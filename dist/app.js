@@ -27,8 +27,9 @@
     diff:{label:'Diff / Patch',mode:'diff',ext:'diff',glyph:'±'},
     text:{label:'Plain text',mode:null,ext:'txt',glyph:'TXT'}
   };
+  const knownLanguage=key=>typeof key==='string'&&Object.hasOwn(languages,key);
   const detectLanguage=(name,content='')=>NotepadLanguage.detect(content,name);
-  const autoLanguageFor=f=>typeof f.languageAuto==='boolean'?f.languageAuto:!languages[f.language]||f.language===NotepadLanguage.fromFilename(f.name);
+  const autoLanguageFor=f=>typeof f.languageAuto==='boolean'?f.languageAuto:!knownLanguage(f.language)||f.language===NotepadLanguage.fromFilename(f.name);
   const THEMES={system:'Match device',light:'Light',dark:'Dark',contrast:'High contrast',paper:'Paper',ocean:'Ocean'};
   const THEME_COLOR={light:'#151a35',dark:'#0b0d19',contrast:'#000000',paper:'#3a2f25',ocean:'#0f3a40'};
   const PANELS=['files','tools','bookmarks','theme'];
@@ -60,7 +61,7 @@
     const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
     if(saved?.version===1 && Array.isArray(saved.files) && saved.files.length && saved.files.every(f=>typeof f.id==='string'&&typeof f.name==='string'&&typeof f.content==='string')) {
       const seen=new Set();
-      files=saved.files.filter(f=>!seen.has(f.id)&&seen.add(f.id)).slice(0,100).map(f=>makeFile(f.name,f.content,{id:f.id,linked:f.linked===true,savedContent:typeof f.savedContent==='string'?f.savedContent:f.content,language:languages[f.language]?f.language:detectLanguage(f.name,f.content),languageAuto:autoLanguageFor(f),eol:f.eol==='CRLF'?'CRLF':'LF',bookmarks:Array.isArray(f.bookmarks)?f.bookmarks.filter(n=>Number.isInteger(n)&&n>=0):[],readOnly:!!f.readOnly}));
+      files=saved.files.filter(f=>!seen.has(f.id)&&seen.add(f.id)).slice(0,100).map(f=>makeFile(f.name,f.content,{id:f.id,linked:f.linked===true,savedContent:typeof f.savedContent==='string'?f.savedContent:f.content,language:knownLanguage(f.language)?f.language:detectLanguage(f.name,f.content),languageAuto:autoLanguageFor(f),eol:f.eol==='CRLF'?'CRLF':'LF',bookmarks:Array.isArray(f.bookmarks)?f.bookmarks.filter(n=>Number.isInteger(n)&&n>=0):[],readOnly:!!f.readOnly}));
       activeId=files.some(f=>f.id===saved.activeId)?saved.activeId:files[0].id;
       settings={...defaultSettings,...saved.settings};
       settings.fontSize=Math.max(10,Math.min(24,Number(settings.fontSize)||13));
@@ -387,7 +388,7 @@
   async function importWorkspace(file){
     if(!file)return;if(file.size>20*1024*1024){notify('Workspace backups must be smaller than 20 MB.',true);return;}
     try{const data=JSON.parse(await file.text());if(!['note-studio-pro','notepad-workspace'].includes(data.app)||data.version!==1||!Array.isArray(data.files)||!data.files.length||!data.files.every(f=>typeof f.name==='string'&&typeof f.content==='string'))throw Error('Invalid backup');
-      const imported=data.files.slice(0,100-files.length).map(f=>makeFile(f.name,f.content,{language:languages[f.language]?f.language:detectLanguage(f.name,f.content),languageAuto:autoLanguageFor(f),eol:f.eol==='CRLF'?'CRLF':'LF'}));if(!imported.length){notify('The workspace already has 100 files.',true);return;}
+      const imported=data.files.slice(0,100-files.length).map(f=>makeFile(f.name,f.content,{language:knownLanguage(f.language)?f.language:detectLanguage(f.name,f.content),languageAuto:autoLanguageFor(f),eol:f.eol==='CRLF'?'CRLF':'LF'}));if(!imported.length){notify('The workspace already has 100 files.',true);return;}
       files.push(...imported);switchFile(imported[0].id);persist();notify(`${imported.length} documents imported into this workspace.`);
     }catch{notify('This is not a valid Note Studio Pro workspace backup.',true);}finally{$('workspace-input').value='';}
   }

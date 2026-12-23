@@ -1,4 +1,5 @@
-import {readFile,readdir} from 'node:fs/promises';
+import {appendFile,readFile,readdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
 const pkg=JSON.parse(await readFile('package.json','utf8'));
 const tag=process.env.NOTE_STUDIO_RELEASE_TAG;
@@ -16,6 +17,10 @@ const expected=[
   'Note-Studio-Pro-'+pkg.version+'-win-x64.exe',
 ];
 if(JSON.stringify(installers)!==JSON.stringify(expected))throw Error('Expected all three desktop installers.');
+// People download the installers most, so list their checksums next to the ZIPs.
+const sums=[];
+for(const name of installers)sums.push(createHash('sha256').update(await readFile('desktop-release/'+name)).digest('hex')+'  '+name+'\n');
+await appendFile('release/SHA256SUMS.txt',sums.join(''));
 files.push(...installers.map(name=>'desktop-release/'+name));
 const args=['release','create',tag,...files,'--repo',repository,'--target',commit,'--title','Note Studio Pro '+pkg.version,'--notes-file','RELEASE-NOTES.md'];
 const child=spawn('gh',args,{stdio:'inherit'});

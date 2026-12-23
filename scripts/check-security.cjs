@@ -53,3 +53,13 @@ test('Markdown malicious HTML and URL schemes are not executed or rendered as ac
  assert.doesNotMatch(html,/<script\b|<img\b|href="javascript:/i);
  assert.match(html,/&lt;script&gt;/);
 });
+test('the editor bundle carries the Markdown slow-pattern patch',()=>{
+ const code=read('dist/vendor/editor.js');
+ assert.ok(code.includes('/^[^> \\\\@]+@(?:[^\\\\>]|\\\\.)+>/'));
+ assert.ok(!code.includes('/^[^> \\\\]+@(?:[^\\\\>]|\\\\.)+>/'));
+});
+test('desktop navigation rules apply to every window',()=>{
+ const code=read('desktop/main.cjs'),rules=code.slice(code.indexOf("app.on('web-contents-created'"),code.indexOf('function createWindow'));
+ for(const rule of ['will-navigate','will-redirect','setWindowOpenHandler'])assert.ok(rules.includes(rule));
+ assert.match(code,/setPermissionCheckHandler/);
+});

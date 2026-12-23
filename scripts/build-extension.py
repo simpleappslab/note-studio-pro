@@ -40,7 +40,7 @@ manifest = {
         'default_icon': {str(n): f'icons/icon{n}.png' for n in [16, 32, 48, 128]}
     },
     'background': {'service_worker': 'background.js'},
-    'homepage_url': 'https://notepad-workbench-ramakant.ramsmahobia.chatgpt.site/',
+    'homepage_url': 'https://simpleappslab.github.io/note-studio-pro/',
     'content_security_policy': {'extension_pages': csp.replace(
         "script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'").replace(
         "connect-src 'none'", "connect-src 'self'").replace("font-src 'self';", "font-src 'self' data:;")}

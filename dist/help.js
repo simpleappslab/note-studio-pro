@@ -8,7 +8,7 @@ function createNoteHelp({keyText = (text) => text, isMac = false, tools = () => 
   const k = (text) => `<kbd>${esc(keyText(text))}</kbd>`;
   const link = (page, text) => `<a href="#help-${page}" data-help-page="${page}">${esc(text)}</a>`;
   const facts = (rows) => `<table class="help-facts"><tbody>${rows.map(([label, value]) => `<tr><th scope="row">${esc(label)}</th><td>${value}</td></tr>`).join('')}</tbody></table>`;
-  const VERSION = '1.9.0';
+  const VERSION = '1.10.0';
 
   const extraShortcuts = [
     ['Save as', 'Ctrl ⇧ S'], ['Go to line', 'Ctrl G'], ['Find next / previous', 'F3 / ⇧ F3'], ['Select all', 'Ctrl A'],

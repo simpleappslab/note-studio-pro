@@ -59,6 +59,10 @@ test('download links match the released version and images exist',()=>{
   assert.ok(start.includes('version '+version));
   for(const [,src] of start.matchAll(/src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(__dirname,'../dist',src)),src);
 });
+test('the start page links only to the installers, not to the source code',()=>{
+  const links=[...start.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1]);
+  assert.ok(links.length&&links.every(url=>url.includes('/releases/download/')));
+});
 test('the start page never stores, sends or injects pasted text',()=>{
   const code=read('dist/start.js')+read('dist/start-core.js');
   assert.doesNotMatch(code,/innerHTML|insertAdjacentHTML|\bfetch\s*\(|XMLHttpRequest|sendBeacon|clipboard\.read/);

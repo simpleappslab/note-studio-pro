@@ -13,8 +13,25 @@ const NoteMask = (() => {
     ID: 'ssn aadhaar aadhar pan passport passportnumber dob dateofbirth customerid accountid contactid userid employeeid creditcard cardnumber',
     SECRET: 'password passwd secret clientsecret token accesstoken refreshtoken authorization proxyauthorization cookie setcookie apikey xapikey sessionid'
   };
+  // Prefixed names such as DB_PASSWORD or AWS_SECRET_ACCESS_KEY hold secrets too.
+  const secretName = /(?:password|passwd|passphrase|pwd|secret|(?:secret|private|api|access|signing|encryption)key|connectionstring|credentials?|(?:access|refresh|auth|id|bearer|session|bot|api|csrf|github|gitlab|npm|slack)token)$/;
   const fields = new Map(Object.entries(aliases).flatMap(([kind, words]) => words.split(' ').map(word => [word, kind])));
+  const cardNumber = /^(?:4\d{15}|4\d{18}|5[1-5]\d{14}|2[2-7]\d{14}|3[47]\d{13}|3[0689]\d{12}|6\d{15})$/;
+  function isCard(text) {
+    const digits = text.replace(/[ -]/g, '');
+    if (!cardNumber.test(digits)) return false;
+    let sum = 0;
+    for (let i = 0; i < digits.length; i++) {
+      const value = Number(digits[digits.length - 1 - i]) * (i % 2 + 1);
+      sum += value > 9 ? value - 9 : value;
+    }
+    return sum % 10 === 0;
+  }
   const patterns = [
+    ['SECRET', /\beyJ[\w-]{5,4096}\.[\w-]{5,4096}(?:\.[\w-]{0,4096})?/g],
+    ['SECRET', /\b(?:(?:AKIA|ASIA)[A-Z0-9]{16}|sk-[\w-]{20,}|[srp]k_(?:live|test)_[A-Za-z0-9]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|glpat-[\w-]{20,}|xox[abeoprs]-[\w-]{10,}|AIza[\w-]{35})/g],
+    ['ID', /\b\d(?:[ -]?\d){13,18}\b/g, isCard],
+    ['ID', /\b[2-9]\d{3}([ -])\d{4}\1\d{4}\b(?![ -]?\d)/g],
     ['EMAIL', /[\w.%+-]{1,64}@[\w.-]{1,253}\.[a-z]{2,63}\b/gi],
     ['ID', /\b(?:\d{3}-\d{2}-\d{4}|[A-Z]{5}\d{4}[A-Z])\b/g],
     ['PHONE', /(?:\+\d{1,3}[ .-]?)?(?:\(\d{3}\)[ -]?\d{3}[ -]?\d{4}|\b\d{3}[- ]\d{3}[- ]\d{4}\b)|\+\d(?:[ -]?\d){9,14}\b/g],
@@ -41,12 +58,14 @@ const NoteMask = (() => {
       const name = normalize(key);
       if (custom.has(name)) return 'CUSTOM';
       const kind = fields.get(name);
-      return disabled.has(kind) ? undefined : kind;
+      const found = kind || (secretName.test(name) ? 'SECRET' : undefined);
+      return disabled.has(found) ? undefined : found;
     }
     function free(text, key) {
-      for (const [kind, pattern] of patterns) {
+      for (const [kind, pattern, accept] of patterns) {
         if (disabled.has(kind)) continue;
         text = text.replace(pattern, match => {
+          if (accept && !accept(match)) return match;
           if (options.learn && match === text && validField(key || '') && suggestions.size < 64) suggestions.add(key);
           return mask(kind, match);
         });
@@ -98,6 +117,11 @@ const NoteMask = (() => {
       if (/^\s*[[{]/.test(text)) {
         try { return json(text, depth); } catch (error) { if (!(error instanceof SyntaxError)) throw error; }
       }
+      // Key blocks span lines, so mask them before lines are scanned one by one.
+      if (!disabled.has('SECRET')) {
+        text = text.replace(/-----BEGIN [A-Z0-9 ]{0,40}PRIVATE KEY(?: BLOCK)?-----[\s\S]*?(?:-----END [A-Z0-9 ]{0,40}PRIVATE KEY(?: BLOCK)?-----|$)/g,
+          block => mask('SECRET', block));
+      }
       // Scan complete JSON log entries independently, including structured fields.
       if (text.includes('\n')) return text.split('\n').map(line => process(line, depth + 1)).join('\n');
       // A common log format prefixes a JSON body with a timestamp and level.
@@ -111,6 +135,9 @@ const NoteMask = (() => {
       if (!disabled.has('SECRET')) {
         text = text.replace(/^([ \t]*(?:set-cookie|cookie|authorization|proxy-authorization)[ \t]*:[ \t]*)([^\r\n]+)/gim,
           (_, header, value) => header + mask('SECRET', value));
+        // Sign-in details inside addresses, such as postgres://user:password@host.
+        text = text.replace(/(:\/\/)([^\s\/?#:@"'<>]{0,128}:[^\s\/?#"'<>]{1,256})(?=@)/g,
+          (_, start, value) => start + mask('SECRET', value));
       }
       // Quoted and unquoted log fields. Unquoted multiword values extend to the next field or delimiter.
       const pair = /(["']?)([A-Za-z_][\w.-]{0,63})\1([ \t]*[:=][ \t]*)("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^\r\n,;&{}\[\]"']+?(?=[ \t][A-Za-z_][\w.-]{0,63}[ \t]*[:=]|[\r\n,;&{}\[\]"']|$))/g;

@@ -15,7 +15,7 @@ await writeFile(new URL('package.json', target), JSON.stringify({
   main: 'desktop/main.cjs',
   build: {
     appId: 'com.simpleappslab.notestudiopro',
-    electronVersion: '45.5.0',
+    electronVersion: '45.8.2',
     artifactName: 'Note-Studio-Pro-${version}-${os}-${arch}.${ext}',
     directories: { output: '../desktop-release' },
     files: ['desktop/main.cjs', 'dist/**/*'],

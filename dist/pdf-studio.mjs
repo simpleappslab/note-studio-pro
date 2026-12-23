@@ -170,6 +170,9 @@ async function authorizeOwner(data, password) {
   return password;
 }
 
+// Bytes exactly as the user opened them. These are saved unchanged, which keeps digital signatures valid.
+const untouched = new WeakSet();
+
 async function openedState(data) {
   let password = '';
   for (;;) {
@@ -197,7 +200,10 @@ async function openedState(data) {
     } finally {
       await task.destroy();
     }
-    if (!locked) return {data, password: ''};
+    if (!locked) {
+      untouched.add(data);
+      return {data, password: ''};
+    }
     if (!password) {
       password = await passwordDialog('Open protected PDF', 'Enter the existing non-empty password to edit this protected PDF.');
       if (password === null) throw new DOMException('Opening canceled', 'AbortError');
@@ -541,7 +547,9 @@ paper.ondrop = event => {
 
 async function exportBytes(data = current.data, password = current.password) {
   core.validateBytes(data);
-  return password ? transformPdf(data, 'encrypt', password) : data;
+  if (password) return transformPdf(data, 'encrypt', password);
+  // pdf-lib keeps deleted pages, text and form values as unreferenced objects. QPDF writes only what is still in use.
+  return untouched.has(data) ? data : transformPdf(data, 'rewrite');
 }
 
 async function saveFile(saveAs) {
@@ -559,7 +567,13 @@ async function saveFile(saveAs) {
     throw Error('Write access was denied. Use Save As to save a copy.');
   }
 
-  const data = await exportBytes();
+  let data;
+  try {
+    data = await exportBytes();
+  } catch (error) {
+    if (current.password || !confirm('Deleted content could not be cleared from this PDF, so removed pages or text could still be recovered from the file. Save it anyway?')) throw error;
+    data = current.data;
+  }
   if (!handle) {
     download(data, filename);
     saved = current;

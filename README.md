@@ -16,6 +16,8 @@ Wait for **Available offline** before disconnecting. Offline support includes th
 
 Version 1.8.0 adds branded install guidance, offline readiness, content-checked caching and draft-preserving updates. Read **PWA-DISTRIBUTION.md** for release and hosting instructions. GitHub-ready release archives are produced by **npm run package:web**.
 
+Version 1.10.0 adds five colour themes, a grouped Tools panel, a shortcut for every tool and offline Help & About pages, and fixes the problems found in the December 2026 security audit.
+
 Version 1.9.0 adds JSON stringify/destringify, bidirectional diff merges, JSON preview/tree and data transpose, with security hardening.
 
 ## Run

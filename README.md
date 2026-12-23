@@ -22,6 +22,12 @@ Version 1.9.0 adds JSON stringify/destringify, bidirectional diff merges, JSON p
 
 Serve `dist/` with any static HTTP server. All editor assets are included; no CDN is required. `node scripts/vendor.mjs` regenerates the vendored editor assets after `npm install`.
 
+## Start page
+
+New visitors to the web version see a start page where they can try the real tools on their own text. People with an existing workspace, the installed app, the desktop app and the Chrome extension go straight to the editor. Reopen it from **Help → Start page** or by adding `#start` to the address; `#editor` skips it.
+
+The page lives between the `PWA_START` markers in `dist/index.html`, with `start-boot.js`, `start-core.js`, `start.js` and `start.css`. After changing the app's look, serve `dist/` on port 4173 and run `node scripts/capture-start.cjs` to retake its screenshots and social preview, then `npm run build:pwa`. The download links must match the version in `package.json`; a test checks this.
+
 ## Features
 
 - Multiple documents with independent undo history, rename, duplicate, and close protection.

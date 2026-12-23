@@ -9,7 +9,7 @@ test('phone viewport fits the PDF and supports page navigation, touch markup and
   const doc = await PDFDocument.create();
   doc.addPage([612, 792]).drawText('Mobile PDF workspace');
   doc.addPage([612, 792]).drawText('Second page');
-  await page.goto('/');
+  await page.goto('/#editor');
   await page.getByRole('link', {name:'PDF Studio', exact:true}).tap();
   await expect(page.locator('#pdf-app')).toHaveAttribute('aria-busy', 'false');
   await expect(page.getByRole('button', {name: 'Batch', exact: true})).toBeHidden();

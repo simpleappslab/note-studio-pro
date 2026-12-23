@@ -107,7 +107,7 @@ async function scannedFixture(page, text, {hindi = false, rotated = false} = {})
 }
 
 test('Notes toolbar, PDF thumbnails and drag organization preserve the document form', async ({page}) => {
-  await page.goto('/');
+  await page.goto('/#editor');
   await expect(page.locator('.CodeMirror').first()).toBeVisible();
   await page.getByRole('link', {name: 'PDF Studio'}).click();
   await openReady(page, await fixture());
@@ -329,7 +329,7 @@ test('PWA precaches PDF Studio and both workers for a cold offline navigation', 
   context.on('request', request => {
     if (!request.url().startsWith(baseURL) || request.method() !== 'GET') outbound.push(request.url());
   });
-  await page.goto('/');
+  await page.goto('/#editor');
   await expect(page.locator('#pwa-status')).toHaveAttribute('data-ready', 'true', {timeout: 30000});
   await context.setOffline(true);
   await page.reload();
@@ -427,7 +427,7 @@ test('Phase 3 identifies native sensitive text and reconstructs pages without so
 });
 
 test('Phase 3 OCR recognizes a scanned page offline and adds independently searchable invisible text', async ({page, context}) => {
-  await page.goto('/');
+  await page.goto('/#editor');
   await expect(page.locator('#pwa-status')).toHaveAttribute('data-ready', 'true', {timeout: 30000});
   await context.setOffline(true);
   await page.getByRole('link', {name: 'PDF Studio'}).click();

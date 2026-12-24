@@ -32,12 +32,12 @@ html[data-start]{background:#fff}html[data-start][data-theme=dark]{background:#1
 .start .st-button-quiet{border-color:var(--mast-border);color:var(--mast-text);min-height:42px;padding:6px 16px}
 .start .st-button-quiet:hover{background:var(--mast-control)}
 .st-hero{padding:44px 0 72px}
-.st-pitch{display:grid;grid-template-columns:auto minmax(320px,430px);justify-content:space-between;gap:32px 56px;align-items:end;margin-bottom:44px}
-/* The two lines name the two panes of the try-out below: your text, then the result. */
-.st-pitch h1{font-size:clamp(40px,6.6vw,96px);font-weight:800;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.st-pitch{display:grid;gap:26px;margin-bottom:40px}
+.st-pitch-side{display:flex;align-items:center;justify-content:space-between;gap:20px 48px}
+.st-pitch h1{font-size:clamp(28px,7.6vw,104px);font-weight:800;line-height:1;letter-spacing:-.04em;white-space:nowrap}
 .st-pitch h1 em,.st-foot-line em{font-style:normal;color:var(--mast-accent)}
-.st-pitch-side p{font-size:18px;color:var(--mast-muted);max-width:52ch}
-.st-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:22px}
+.st-pitch-side p{font-size:18px;color:var(--mast-muted);max-width:58ch}
+.st-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;flex-shrink:0}
 .st-pitch .st-button-main,.st-foot .st-button-main{background:var(--mast-accent);color:var(--mast)}
 .start .st-textlink{color:var(--mast-text);text-underline-offset:5px;padding:8px 0}
 
@@ -142,8 +142,8 @@ html:is([data-theme=dark],[data-theme=contrast]) .st-for-light,html:not([data-th
 body[data-theme=contrast] :is(.st-mast,.st-section,.st-foot){border-bottom:1px solid #fff}
 
 @media(max-width:1000px){
-  .st-pitch{grid-template-columns:minmax(0,1fr);margin-bottom:36px}
-  .st-pitch h1{font-size:clamp(40px,12.6vw,96px)}
+  .st-pitch{margin-bottom:36px}.st-pitch-side{flex-direction:column;align-items:flex-start}
+  .st-pitch h1{font-size:clamp(24px,8.6vw,84px)}
   .st-bench-foot{flex-direction:column;align-items:flex-start}
   .st-lead,.st-faq{grid-template-columns:minmax(0,1fr)}.st-lead .st-button{grid-column:1}
   .st-duo{grid-template-columns:minmax(0,1fr);gap:72px;margin-top:80px}.st-duo p{min-height:0}

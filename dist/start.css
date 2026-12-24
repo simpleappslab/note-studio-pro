@@ -34,7 +34,7 @@ html[data-start]{background:#fff}html[data-start][data-theme=dark]{background:#1
 .st-hero{padding:44px 0 72px}
 .st-pitch{display:grid;gap:26px;margin-bottom:40px}
 .st-pitch-side{display:flex;align-items:center;justify-content:space-between;gap:20px 48px}
-.st-pitch h1{font-size:clamp(28px,7.6vw,104px);font-weight:800;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.st-pitch h1{font-size:clamp(28px,8vw,112px);font-weight:800;line-height:1;letter-spacing:-.04em;white-space:nowrap}
 .st-pitch h1 em,.st-foot-line em{font-style:normal;color:var(--mast-accent)}
 .st-pitch-side p{font-size:18px;color:var(--mast-muted);max-width:58ch}
 .st-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;flex-shrink:0}
@@ -143,7 +143,7 @@ body[data-theme=contrast] :is(.st-mast,.st-section,.st-foot){border-bottom:1px s
 
 @media(max-width:1000px){
   .st-pitch{margin-bottom:36px}.st-pitch-side{flex-direction:column;align-items:flex-start}
-  .st-pitch h1{font-size:clamp(24px,8.6vw,84px)}
+  .st-pitch h1{font-size:clamp(28px,10.6vw,96px)}
   .st-bench-foot{flex-direction:column;align-items:flex-start}
   .st-lead,.st-faq{grid-template-columns:minmax(0,1fr)}.st-lead .st-button{grid-column:1}
   .st-duo{grid-template-columns:minmax(0,1fr);gap:72px;margin-top:80px}.st-duo p{min-height:0}

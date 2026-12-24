@@ -5,7 +5,7 @@ test('a new visitor can try the tools, then lands in the editor and stays there 
   const outside = [];
   page.on('request', request => { if (!/^(http:\/\/127\.0\.0\.1:4173|data:|blob:)/.test(request.url())) outside.push(request.url()); });
   await page.goto('/');
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('Stop pasting prod into random websites.');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('Fast as a notepad. Smart as an IDE.');
   await expect(page).toHaveTitle(/^Note Studio Pro: /);
   await expect(result(page)).toContainText('[EMAIL_1]');
   await expect(result(page)).not.toContainText('priya.nair');

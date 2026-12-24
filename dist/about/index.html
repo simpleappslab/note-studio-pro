@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-start data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Note Studio Pro was built because Notepad++ has no Mac version. How it is made, what it does with your text, and what it leaves out.">
+<title>About Note Studio Pro: why it exists and how it works</title>
+<link rel="canonical" href="https://simpleappslab.github.io/note-studio-pro/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Note Studio Pro">
+<meta property="og:url" content="https://simpleappslab.github.io/note-studio-pro/about/">
+<meta property="og:title" content="About Note Studio Pro: why it exists and how it works">
+<meta property="og:description" content="Note Studio Pro was built because Notepad++ has no Mac version. How it is made, what it does with your text, and what it leaves out.">
+<meta property="og:image" content="https://simpleappslab.github.io/note-studio-pro/assets/start/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Note Studio Pro. Fast as a notepad. Smart as an IDE.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/icon32.png">
+<link rel="preload" href="../vendor/fonts/recursive-latin-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=71318bdaa1">
+<script src="../site.js?v=13a3a42955"></script>
+</head>
+<body><div class="start">
+<header class="st-mast"><div class="st-wrap st-bar"><a class="st-brand" href="../#start"><img src="../assets/note-studio-pro-mark-112.png" alt="" width="34" height="34">Note Studio Pro</a><nav class="st-nav" aria-label="Main"><a href="../#st-features">Features</a><a href="../download/">Download</a><a href="../help/">Help</a><a href="../news/">News</a><a href="../about/" aria-current="page">About</a></nav><a class="st-button st-button-quiet" href="../#editor">Open the editor</a></div></header>
+<main><div class="st-hero sp-head"><div class="st-wrap"><h1>Built for the Mac that Notepad++ never came to</h1><p class="sp-lead">Notepad++ is made only for Windows. Note Studio Pro is an independent editor for people who want that kind of tool on a Mac, on Windows, or in a browser tab.</p></div></div>
+<div class="st-wrap sp-body"><nav class="sp-toc" aria-label="On this page"><p>On this page</p><a href="#why">Why it was built</a><a href="#text">What happens to your text</a><a href="#how">How it is made</a><a href="#not">What it doesn’t do</a><a href="#line">So far</a><a href="#faq">Questions</a></nav><div class="sp-text">
+<section><h2 id="why">Why it was built</h2>
+<p>Many developers learn to keep one small editor open all day. It holds the log you’re reading, the JSON you’re checking and the note you’ll need in an hour. On Windows that is often Notepad++. On a Mac there was no official version to open.</p>
+<p>So this one was made. It keeps the habits that matter, such as tabs that come back, syntax colours, regex search, bookmarks and split view. It adds the jobs people usually leave the editor for: comparing two texts, tidying JSON and hiding private details before sharing.</p></section>
+<section><h2 id="text">What happens to your text</h2>
+<p>It stays on your computer. Drafts are kept in the app’s own storage, and every tool runs on your device. There is no account, no analytics and no adverts. The page’s security rules stop its code from sending data to any other site.</p>
+<p>You can check this yourself. Load the editor, wait for “Available offline”, turn off your connection and carry on working.</p></section>
+<section><h2 id="how">How it is made</h2>
+<div class="sp-scroll" tabindex="0" role="region" aria-labelledby="how"><table><tbody>
+<tr><th scope="row">Editing</th><td>CodeMirror 5, a widely used open-source text editor component</td></tr>
+<tr><th scope="row">Markdown preview</th><td>markdown-it, with raw HTML and outside images switched off</td></tr>
+<tr><th scope="row">Desktop apps</th><td>Electron, so Windows and Mac get the same editor</td></tr>
+<tr><th scope="row">Comparing, JSON and masking</th><td>Written for Note Studio Pro and run on your device</td></tr>
+</tbody></table></div></section>
+<section><h2 id="not">What it doesn’t do</h2>
+<p>It has no plugins, no macro recording and no search across a folder of files. It won’t run or debug your code. If you need those every day, use Notepad++ on Windows or a full development environment, and keep this for the quick jobs.</p></section>
+<section><h2 id="line">So far</h2>
+<ul class="sp-line"><li><time datetime="2026-11-14">14 November 2026</time><span>Version 1.8.0, the first public release, works offline in the browser.</span></li>
+<li><time datetime="2026-11-29">29 November 2026</time><span>Version 1.9.0 brings installers for Windows and Mac.</span></li>
+<li><time datetime="2026-12-23">23 December 2026</time><span>Version 1.10.0 adds five themes and fixes the findings of a security review.</span></li></ul></section>
+<section><h2 id="faq">Questions</h2><div class="st-faq-list"><details><summary>Is this an official Notepad++ app?</summary><p>No. It is a separate editor with its own code. It isn’t connected to, or endorsed by, the Notepad++ project.</p></details><details><summary>Who is it for?</summary><p>Developers, support engineers, analysts and anyone else who handles logs, data and code as text.</p></details><details><summary>How does it stay free?</summary><p>There is nothing to run on a server for you, because your text never goes to one. The site is a set of files, and the app does its work on your computer.</p></details></div></section></div></div></main>
+<footer class="st-foot"><div class="st-wrap st-foot-grid">
+<div><p class="st-foot-line">Fast as a notepad. <br><em>Smart as an IDE.</em></p><a class="st-button st-button-main" href="../#editor">Open the editor</a></div>
+<nav aria-label="Site"><div><h2>App</h2><a href="../download/">Download</a><a href="../news/">What’s new</a><a href="../help/">Help</a><a href="../about/">About</a></div><div><h2>Free tools</h2><a href="../json-formatter/">JSON formatter</a><a href="../diff-checker/">Diff checker</a><a href="../notepad-plus-plus-for-mac/">Notepad++ for Mac</a></div></nav>
+</div><div class="st-wrap st-foot-end"><p>Note Studio Pro is an independent app. It isn’t connected to the Notepad++ project.</p></div></footer>
+</div></body>
+</html>

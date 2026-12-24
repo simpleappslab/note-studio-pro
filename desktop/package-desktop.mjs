@@ -1,9 +1,12 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { siteFiles } from '../scripts/build-site.mjs';
 
 const version = JSON.parse(await readFile('package.json', 'utf8')).version;
 const target = new URL('../desktop-stage/', import.meta.url);
 await mkdir(target, { recursive: true });
 await cp('dist', new URL('dist/', target), { recursive: true });
+// The website's pages are for browsers only.
+for (const name of siteFiles) await rm(new URL(`dist/${name}`, target), { recursive: true, force: true });
 await mkdir(new URL('desktop/', target), { recursive: true });
 await cp('desktop/main.cjs', new URL('desktop/main.cjs', target));
 await writeFile(new URL('package.json', target), JSON.stringify({

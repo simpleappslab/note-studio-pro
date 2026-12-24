@@ -30,6 +30,12 @@ New visitors to the web version see a start page where they can try the real too
 
 The page lives between the `PWA_START` markers in `dist/index.html`, with `start-boot.js`, `start-core.js`, `start.js` and `start.css`. After changing the app's look, serve `dist/` on port 4173 and run `node scripts/capture-start.cjs` to retake its screenshots and social preview, then `npm run build:pwa`. The download links must match the version in `package.json`; a test checks this.
 
+## Website pages
+
+The start page links to Download, Help, News, About, a JSON formatter, a diff checker and a page for people looking for Notepad++ on a Mac. Their text is in `site/pages.mjs`, with `site/site.css` and `site/site.js`. `npm run build:site` writes them to `dist/<page>/`, together with `sitemap.xml` and `404.html`. Don't edit the built files. Shortcut tables come from the app's own Tools panel, so they can't fall out of step.
+
+To move the site to another address, change `SITE_URL` in `site/config.mjs` and rebuild. For a new version, add an entry to the `news` page. The pages need a connection and are left out of the offline app and the desktop app.
+
 ## Features
 
 - Multiple documents with independent undo history, rename, duplicate, and close protection.

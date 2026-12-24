@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="note-studio-build" content="1.10.0-51755850055e3c98">
+  <meta name="note-studio-build" content="1.10.0-b45db2c0fc0fae82">
   <meta name="theme-color" content="#f6f8fa">
   <meta name="description" content="A free online notepad for developers. Format and check JSON, compare two texts, and hide personal details before you ask an AI. No account, and nothing is uploaded.">
   <title>Note Studio Pro: online notepad, JSON formatter and diff checker</title>
@@ -119,7 +119,7 @@
   <header class="st-mast">
     <div class="st-wrap st-bar">
       <span class="st-brand"><img src="assets/pwa-icon-192.png" alt="" width="34" height="34">Note Studio Pro</span>
-      <nav class="st-nav" aria-label="On this page"><a href="#st-tools">Tools</a><a href="#st-privacy">Privacy</a><a href="#st-get">Download</a></nav>
+      <nav class="st-nav" aria-label="Main"><a href="#st-features">Features</a><a href="download/">Download</a><a href="help/">Help</a><a href="news/">News</a><a href="about/">About</a></nav>
       <button class="st-button st-button-quiet" type="button" data-start-open>Open the editor</button>
     </div>
   </header>
@@ -130,7 +130,7 @@
           <p class="st-badge"><i aria-hidden="true"></i>v1.10 • Built for Windows &amp; macOS</p>
           <h1 id="st-title">Fast as a notepad. <br><em>Smart as an IDE.</em></h1>
           <p class="st-sub">Stop waiting on bloated, RAM-eating editors to boot. <strong>Note Studio Pro</strong> opens files in milliseconds and gives you <span>pro-grade</span> syntax highlighting, regex search, and <span>multi-tab</span> mastery—with zero lag.</p>
-          <div class="st-actions"><a class="st-button st-button-main" href="#st-get"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5m0 0 5-5m-5 5V3"/></svg>Download Free</a><a class="st-button st-button-quiet" href="#st-tools">View Features</a></div>
+          <div class="st-actions"><a class="st-button st-button-main" href="#st-get"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5m0 0 5-5m-5 5V3"/></svg>Download Free</a><a class="st-button st-button-quiet" href="#st-features">View Features</a></div>
           <ul class="st-points"><li>Zero bloat</li><li>Instant startup</li><li>100% offline-ready</li></ul>
           <p class="st-why">Built because Notepad++ has no Mac version. An independent app, not connected to Notepad++.</p>
         </div>
@@ -164,6 +164,24 @@ retry 3 of 3, gateway timeout after 30000 ms</textarea>
       </div>
     </section>
 
+    <section class="st-section st-section-tint" id="st-features" aria-labelledby="st-features-title">
+      <div class="st-wrap">
+        <div class="st-lead"><h2 id="st-features-title">Everything you keep a small editor open for</h2><p>The same tools on Windows, on a Mac and in the browser. Each one has a shortcut, and <kbd data-key>Ctrl K</kbd> finds them all by name.</p></div>
+        <ul class="st-feats">
+          <li><h3>Tabs that come back</h3><p>Keep up to 100 files open. Close the app without saving and your drafts are still there next time.</p><kbd data-key>Ctrl N</kbd></li>
+          <li><h3>Colours for your code</h3><p>Paste it and the language is detected. There are 17 language modes, with folding, matching brackets and word completion.</p><kbd data-key>Ctrl Space</kbd></li>
+          <li><h3>Find and replace with regex</h3><p>Match case, whole words or a pattern, and reuse captured parts in the replacement.</p><kbd data-key>Ctrl H</kbd></li>
+          <li><h3>Compare two versions</h3><p>See each change side by side, copy lines across and export a patch.</p><kbd data-key>Ctrl Alt D</kbd></li>
+          <li><h3>JSON that makes sense</h3><p>Format, minify, browse as a tree, or turn an example into a schema.</p><kbd data-key>Alt J</kbd></li>
+          <li><h3>Masking for AI</h3><p>Swap emails, phone numbers, keys and IDs for labels before you paste a log into a chat.</p><kbd data-key>Alt A</kbd></li>
+          <li><h3>Split view and bookmarks</h3><p>Read the top of a file while you edit the bottom. Mark lines and jump between them.</p><kbd data-key>Ctrl \</kbd></li>
+          <li><h3>Quick clean-up</h3><p>Sort lines, remove duplicates, trim spaces, change case, or swap rows and columns.</p><kbd data-key>Alt O</kbd></li>
+          <li><h3>Markdown preview</h3><p>Write on the left and read the finished page on the right, with tables and task lists.</p><kbd data-key>Ctrl Alt M</kbd></li>
+        </ul>
+        <p class="st-feats-more"><a href="help/#keys">See every shortcut for Windows and Mac</a></p>
+      </div>
+    </section>
+
     <section class="st-section" id="st-tools" aria-labelledby="st-tools-title">
       <div class="st-wrap">
         <div class="st-lead">
@@ -189,24 +207,15 @@ retry 3 of 3, gateway timeout after 30000 ms</textarea>
       </div>
     </section>
 
-    <section class="st-section st-section-tint" aria-labelledby="st-more-title">
-      <div class="st-wrap st-more">
-        <div class="st-more-head"><h2 id="st-more-title">Everything else is one shortcut away</h2><p>In the editor, press <kbd data-key>Ctrl K</kbd> and type what you want to do.</p></div>
-        <div><h3>Tidy text</h3><ul><li>Sort lines <kbd data-key>Alt O</kbd></li><li>Remove duplicate lines <kbd data-key>Alt N</kbd></li><li>Trim trailing spaces <kbd data-key>Alt W</kbd></li><li>Find and replace, with regex <kbd data-key>Ctrl H</kbd></li></ul></div>
-        <div><h3>Work with data</h3><ul><li>Format JSON <kbd data-key>Alt J</kbd></li><li>Minify JSON <kbd data-key>Alt M</kbd></li><li>Swap rows and columns <kbd data-key>Alt X</kbd></li><li>Escape text as a JSON string <kbd data-key>Alt Q</kbd></li></ul></div>
-        <div><h3>Write and read</h3><ul><li>Preview Markdown as you type <kbd data-key>Ctrl Alt M</kbd></li><li>Split the editor <kbd data-key>Ctrl \</kbd></li><li>Bookmark a line <kbd data-key>Ctrl F2</kbd></li><li>Hide everything but the text <kbd data-key>Ctrl Shift F11</kbd></li></ul></div>
-      </div>
-    </section>
-
     <section class="st-section" id="st-jobs" aria-labelledby="st-jobs-title">
       <div class="st-wrap">
         <div class="st-lead st-lead-short"><h2 id="st-jobs-title">What did you come here to do?</h2><p>These are the jobs people usually look for a separate website for. All of them work here, on text that stays on your computer.</p></div>
         <ul class="st-jobs">
           <li><h3>Use an online notepad</h3><p>Open the page and type. There’s no sign-up, and your notes are saved in this browser as you go. Keep up to 100 files open in tabs, find and replace text, and save any of them to your computer.</p><button class="st-button st-button-line" type="button" data-start-open>Start a note</button></li>
-          <li><h3>Format and view JSON</h3><p>Paste JSON that arrived as one long line and get it back indented. Read it as text, a tree or a grid, or minify it again. There are no public share links, so a saved snippet can’t be found by someone else.</p><button class="st-button st-button-line" type="button" data-start-try="own">Format my JSON</button></li>
+          <li><h3><a href="json-formatter/">Format and view JSON</a></h3><p>Paste JSON that arrived as one long line and get it back indented. Read it as text, a tree or a grid, or minify it again. There are no public share links, so a saved snippet can’t be found by someone else.</p><button class="st-button st-button-line" type="button" data-start-try="own">Format my JSON</button></li>
           <li><h3>Find the mistake in JSON</h3><p>If your JSON won’t parse, the validator shows what it tripped on. The usual causes are a comma after the last item, a missing quote, or a bracket that never closes.</p><button class="st-button st-button-line" type="button" data-start-try="broken">Try a broken example</button></li>
-          <li><h3>Compare two texts online</h3><p>The diff checker lines up an old and a new version of text or code and colours each added, removed and changed line. Copy a change from one side to the other, then export a patch.</p><button class="st-button st-button-line" type="button" data-start-run="diff">Open the diff checker</button></li>
-          <li><h3>Find a Notepad++ alternative for Mac</h3><p>Notepad++ is made only for Windows, which is why Note Studio Pro was built. You get tabs, syntax colours, regex search, bookmarks and split view on a Mac. It’s an independent editor, not a version of Notepad++, and it doesn’t run its plugins.</p><a class="st-button st-button-line" href="#st-get">Get it for Mac</a></li>
+          <li><h3><a href="diff-checker/">Compare two texts online</a></h3><p>The diff checker lines up an old and a new version of text or code and colours each added, removed and changed line. Copy a change from one side to the other, then export a patch.</p><button class="st-button st-button-line" type="button" data-start-run="diff">Open the diff checker</button></li>
+          <li><h3><a href="notepad-plus-plus-for-mac/">Find a Notepad++ alternative for Mac</a></h3><p>Notepad++ is made only for Windows, which is why Note Studio Pro was built. You get tabs, syntax colours, regex search, bookmarks and split view on a Mac. It’s an independent editor, not a version of Notepad++, and it doesn’t run its plugins.</p><a class="st-button st-button-line" href="#st-get">Get it for Mac</a></li>
           <li><h3>Remove personal data before using ChatGPT</h3><p>Paste the log or message here first. Email addresses, phone numbers, IDs and access tokens are swapped for labels like [EMAIL_1], so the AI can still follow who is who. Check the result before you share it.</p><button class="st-button st-button-line" type="button" data-start-try="log">Mask an example</button></li>
         </ul>
       </div>
@@ -238,7 +247,7 @@ retry 3 of 3, gateway timeout after 30000 ms</textarea>
 
     <section class="st-section" id="st-get" aria-labelledby="st-get-title">
       <div class="st-wrap st-get">
-        <div class="st-lead"><h2 id="st-get-title">Use it in a tab, or keep it on your computer</h2><p>No account or subscription. The browser version always has the newest features, and the installers are version 1.10.0.</p></div>
+        <div class="st-lead"><h2 id="st-get-title">Use it in a tab, or keep it on your computer</h2><p>No account or subscription. The browser version always has the newest features, and the installers are version 1.10.0. <a href="download/">Requirements and install steps</a></p></div>
         <ul class="st-ways">
           <li><div><strong>In this browser</strong><span>Nothing to install. Your drafts are saved in this browser.</span></div><button class="st-button st-button-main" type="button" data-start-open>Open the editor</button></li>
           <li id="st-way-install"><div><strong>As an app from your browser</strong><span>Opens in its own window and works offline. Chrome, Edge, or Safari on a Mac.</span></div><button class="st-button st-button-line" type="button" data-start-install>Install app</button></li>
@@ -248,25 +257,32 @@ retry 3 of 3, gateway timeout after 30000 ms</textarea>
       </div>
     </section>
 
+    <section class="st-news" aria-labelledby="st-news-title">
+      <div class="st-wrap"><p><time datetime="2026-12-23">23 December 2026</time></p><h2 id="st-news-title">Version 1.10.0 adds five themes, a Tools panel and security fixes</h2><a href="news/">See what’s new</a></div>
+    </section>
+
     <section class="st-section st-section-tint" aria-labelledby="st-faq-title">
       <div class="st-wrap st-faq">
-        <h2 id="st-faq-title">Before you paste something important</h2>
+        <h2 id="st-faq-title">Questions people ask first</h2>
         <div>
+          <details><summary>Is there a Notepad++ for Mac?</summary><p>Not an official one. Notepad++ is made for Windows. Note Studio Pro is an independent editor for people who want that kind of tool on a Mac. <a href="notepad-plus-plus-for-mac/">See how the two compare</a>.</p></details>
+          <details><summary>Is it free?</summary><p>Yes, on Windows, on a Mac and in the browser. There is no account, no trial and no adverts.</p></details>
+          <details><summary>Is my text uploaded or tracked?</summary><p>No. Every tool runs on your computer, and there are no analytics. You can turn off your connection and keep working.</p></details>
           <details><summary>Does masking catch everything?</summary><p>No. It finds emails, phone numbers, common ID formats, tokens, and values next to field names such as “name” or “password”. A name in the middle of a sentence can slip through, so read the result before you share it. You can add your own field names in the editor.</p></details>
           <details><summary>Can I lose my work?</summary><p>Drafts are saved in this browser as you type and are there when you come back. Clearing site data or using a private window removes them. Save files to your computer, or use File, then Export workspace, to keep a copy.</p></details>
           <details><summary>What does the website itself see?</summary><p>The page is hosted on GitHub Pages, which receives an ordinary request when the page loads, like any website. Your text isn’t part of that request.</p></details>
           <details><summary>How big can a file be?</summary><p>Up to 5 MB each, with up to 100 files open. Files need to be plain text saved as UTF-8.</p></details>
-          <details><summary>Is this Notepad++?</summary><p>No. Notepad++ has no Mac version, so this is an independent editor inspired by it, with no connection to the Notepad++ project. It doesn’t run Notepad++ plugins.</p></details>
+          <details><summary>What can’t it do?</summary><p>It has no plugins or macros, and it can’t search a whole folder. It won’t run or debug code. It isn’t made by the Notepad++ project and doesn’t run its plugins.</p></details>
         </div>
       </div>
     </section>
   </main>
   <footer class="st-foot">
-    <div class="st-wrap">
-      <p class="st-foot-line">Fast as a notepad. <br><em>Smart as an IDE.</em></p>
-      <button class="st-button st-button-main" type="button" data-start-open>Open the editor</button>
-      <nav aria-label="Help and downloads"><button type="button" data-start-run="help:guides">Help and guides</button><button type="button" data-start-run="help:shortcuts">Keyboard shortcuts</button><a href="#st-get">Downloads</a></nav>
+    <div class="st-wrap st-foot-grid">
+      <div><p class="st-foot-line">Fast as a notepad. <br><em>Smart as an IDE.</em></p><button class="st-button st-button-main" type="button" data-start-open>Open the editor</button></div>
+      <nav aria-label="Site"><div><h2>App</h2><a href="download/">Download</a><a href="news/">What’s new</a><a href="help/">Help</a><a href="about/">About</a></div><div><h2>Free tools</h2><a href="json-formatter/">JSON formatter</a><a href="diff-checker/">Diff checker</a><a href="notepad-plus-plus-for-mac/">Notepad++ for Mac</a></div><div><h2>Legal</h2><button type="button" data-start-run="help:privacy">Privacy policy</button><button type="button" data-start-run="help:terms">Terms of use</button><button type="button" data-start-run="help:licences">Open-source licences</button></div></nav>
     </div>
+    <div class="st-wrap st-foot-end"><p>Note Studio Pro is an independent app. It isn’t connected to the Notepad++ project.</p></div>
   </footer>
 </div>
 <!-- PWA_START_END -->

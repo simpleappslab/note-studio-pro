@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-start data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paste two versions of text or code and see each added and removed line. Runs in your browser, so nothing is uploaded.">
+<title>Diff checker: compare two texts online, privately</title>
+<link rel="canonical" href="https://simpleappslab.github.io/note-studio-pro/diff-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Note Studio Pro">
+<meta property="og:url" content="https://simpleappslab.github.io/note-studio-pro/diff-checker/">
+<meta property="og:title" content="Diff checker: compare two texts online, privately">
+<meta property="og:description" content="Paste two versions of text or code and see each added and removed line. Runs in your browser, so nothing is uploaded.">
+<meta property="og:image" content="https://simpleappslab.github.io/note-studio-pro/assets/start/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Note Studio Pro. Fast as a notepad. Smart as an IDE.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/icon32.png">
+<link rel="preload" href="../vendor/fonts/recursive-latin-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=55614d99b2">
+<script src="../site.js?v=13a3a42955"></script>
+<script defer src="../diff-core.js"></script>
+</head>
+<body><div class="start">
+<header class="st-mast"><div class="st-wrap st-bar"><a class="st-brand" href="../#start"><img src="../assets/pwa-icon-192.png" alt="" width="34" height="34">Note Studio Pro</a><nav class="st-nav" aria-label="Main"><a href="../#st-features">Features</a><a href="../download/">Download</a><a href="../help/">Help</a><a href="../news/">News</a><a href="../about/">About</a></nav><a class="st-button st-button-quiet" href="../#editor">Open the editor</a></div></header>
+<main><div class="st-hero sp-head"><div class="st-wrap"><h1>Diff checker for text and code</h1><p class="sp-lead">Paste an old and a new version to see each line that was added or removed. Both stay in this tab.</p>
+<div class="st-bench" id="diff-tool" role="group" aria-label="Diff checker">
+<div class="st-panes"><div class="st-pane"><label class="st-pane-title" for="diff-a">Original</label><textarea id="diff-a" spellcheck="false" autocomplete="off" autocapitalize="off">const RETRIES = 3;
+
+async function fetchOrder(id) {
+  const response = await fetch("/orders/" + id);
+  return response.json();
+}</textarea></div>
+<div class="st-pane st-pane-result"><label class="st-pane-title" for="diff-b">Changed</label><textarea id="diff-b" spellcheck="false" autocomplete="off" autocapitalize="off">const RETRIES = 5;
+
+async function fetchOrder(id) {
+  const response = await fetch("/orders/" + id);
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+}</textarea></div></div>
+<div class="sp-diff"><div class="st-pane-title"><span id="diff-status" role="status">Differences</span><label class="sp-check"><input type="checkbox" id="diff-space"> Ignore spaces</label></div><div class="st-output" id="diff-out" tabindex="0" role="region" aria-label="Differences"></div></div>
+<div class="st-bench-foot"><p>The editor compares side by side, with up to 100,000 lines on each side.</p><div class="st-bench-actions"><button class="st-button st-button-main" type="button" data-copy="diff">Copy as a patch</button><button class="st-button st-button-line" type="button" data-diff-clear>Clear both</button><a class="st-button st-button-line" href="../#editor">Open the editor</a></div></div></div></div></div>
+<div class="st-wrap sp-body"><nav class="sp-toc" aria-label="On this page"><p>On this page</p><a href="#read">How to read the result</a><a href="#uses">What people compare</a><a href="#more">More in the full diff checker</a><a href="#faq">Questions</a></nav><div class="sp-text">
+<section><h2 id="read">How to read the result</h2>
+<p>A line marked − is only in the original. A line marked + is only in the changed version. A line that was edited shows up as both, with the old one first. Lines with no mark are the same on both sides.</p></section>
+<section><h2 id="uses">What people compare</h2>
+<ul><li>A config file from a server that works and one from a server that doesn’t.</li><li>Two API responses. <a href="../json-formatter/">Format both first</a> so the layout matches.</li><li>A contract or an article before and after someone edited it.</li><li>Code from a chat or a ticket against the version in your project.</li></ul></section>
+<section><h2 id="more">More in the full diff checker</h2>
+<p>In the editor, press <kbd data-key>Ctrl Alt D</kbd>. You get both versions side by side, buttons to step through each difference and arrows that copy a change across. It takes open tabs, files or pasted text, and it saves the result as a .diff file.</p></section>
+<section><h2 id="faq">Questions</h2><div class="st-faq-list"><details><summary>Are my texts uploaded?</summary><p>No. The comparison runs in this tab, and the page can’t send your text to another site.</p></details><details><summary>Why does a line look the same but count as changed?</summary><p>It probably differs in spaces or tabs. Turn on “Ignore spaces” to leave those out.</p></details><details><summary>Can it compare Word documents?</summary><p>Not directly. Copy the text out of each document and paste it here.</p></details></div></section></div></div></main>
+<footer class="st-foot"><div class="st-wrap st-foot-grid">
+<div><p class="st-foot-line">Fast as a notepad. <br><em>Smart as an IDE.</em></p><a class="st-button st-button-main" href="../#editor">Open the editor</a></div>
+<nav aria-label="Site"><div><h2>App</h2><a href="../download/">Download</a><a href="../news/">What’s new</a><a href="../help/">Help</a><a href="../about/">About</a></div><div><h2>Free tools</h2><a href="../json-formatter/">JSON formatter</a><a href="../diff-checker/">Diff checker</a><a href="../notepad-plus-plus-for-mac/">Notepad++ for Mac</a></div></nav>
+</div><div class="st-wrap st-foot-end"><p>Note Studio Pro is an independent app. It isn’t connected to the Notepad++ project.</p></div></footer>
+</div></body>
+</html>

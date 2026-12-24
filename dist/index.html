@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="note-studio-build" content="1.10.0-c00d632d38b2eb78">
+  <meta name="note-studio-build" content="1.10.0-51755850055e3c98">
   <meta name="theme-color" content="#f6f8fa">
   <meta name="description" content="A free online notepad for developers. Format and check JSON, compare two texts, and hide personal details before you ask an AI. No account, and nothing is uploaded.">
   <title>Note Studio Pro: online notepad, JSON formatter and diff checker</title>
@@ -32,7 +32,7 @@
   <meta property="og:image" content="https://simpleappslab.github.io/note-studio-pro/assets/start/social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Note Studio Pro masking the private details in a support log">
+  <meta property="og:image:alt" content="Note Studio Pro. Fast as a notepad. Smart as an IDE.">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Note Studio Pro","url":"https://simpleappslab.github.io/note-studio-pro/","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Windows, macOS","featureList":["Online notepad with autosave","JSON formatter, viewer and validator","Diff checker for text and code","Personal data masking"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <link rel="preload" href="vendor/fonts/recursive-latin-mono.woff2" as="font" type="font/woff2" crossorigin>
@@ -127,12 +127,14 @@
     <section class="st-hero" aria-labelledby="st-title">
       <div class="st-wrap">
         <div class="st-pitch">
+          <p class="st-badge"><i aria-hidden="true"></i>v1.10 • Built for Windows &amp; macOS</p>
           <h1 id="st-title">Fast as a notepad. <br><em>Smart as an IDE.</em></h1>
-          <div class="st-pitch-side">
-            <p>Note Studio Pro is a free text and code editor for developers. Format JSON, diff files and mask logs before you ask an AI. It all runs in your browser, and nothing you paste is uploaded.</p>
-            <div class="st-actions"><button class="st-button st-button-main" type="button" data-start-open>Open the editor</button><a class="st-textlink" href="#st-get">Get it for Windows or Mac</a></div>
-          </div>
+          <p class="st-sub">Stop waiting on bloated, RAM-eating editors to boot. <strong>Note Studio Pro</strong> opens files in milliseconds and gives you <span>pro-grade</span> syntax highlighting, regex search, and <span>multi-tab</span> mastery—with zero lag.</p>
+          <div class="st-actions"><a class="st-button st-button-main" href="#st-get"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5m0 0 5-5m-5 5V3"/></svg>Download Free</a><a class="st-button st-button-quiet" href="#st-tools">View Features</a></div>
+          <ul class="st-points"><li>Zero bloat</li><li>Instant startup</li><li>100% offline-ready</li></ul>
+          <p class="st-why">Built because Notepad++ has no Mac version. An independent app, not connected to Notepad++.</p>
         </div>
+        <h2 class="st-try">Try it now with your own text</h2>
         <div class="st-bench" role="group" aria-label="Try it with your own text">
           <div class="st-samples" role="group" aria-label="Examples">
             <button type="button" data-sample="log" aria-pressed="true">support.log</button>
@@ -204,7 +206,7 @@ retry 3 of 3, gateway timeout after 30000 ms</textarea>
           <li><h3>Format and view JSON</h3><p>Paste JSON that arrived as one long line and get it back indented. Read it as text, a tree or a grid, or minify it again. There are no public share links, so a saved snippet can’t be found by someone else.</p><button class="st-button st-button-line" type="button" data-start-try="own">Format my JSON</button></li>
           <li><h3>Find the mistake in JSON</h3><p>If your JSON won’t parse, the validator shows what it tripped on. The usual causes are a comma after the last item, a missing quote, or a bracket that never closes.</p><button class="st-button st-button-line" type="button" data-start-try="broken">Try a broken example</button></li>
           <li><h3>Compare two texts online</h3><p>The diff checker lines up an old and a new version of text or code and colours each added, removed and changed line. Copy a change from one side to the other, then export a patch.</p><button class="st-button st-button-line" type="button" data-start-run="diff">Open the diff checker</button></li>
-          <li><h3>Work like Notepad++ on a Mac</h3><p>If you miss tabs, syntax colours, regex search, bookmarks and split view on a Mac, they’re all here, in the browser or as an app. It’s a separate editor, not a version of Notepad++, and it doesn’t run its plugins.</p><a class="st-button st-button-line" href="#st-get">Get it for Mac</a></li>
+          <li><h3>Find a Notepad++ alternative for Mac</h3><p>Notepad++ is made only for Windows, which is why Note Studio Pro was built. You get tabs, syntax colours, regex search, bookmarks and split view on a Mac. It’s an independent editor, not a version of Notepad++, and it doesn’t run its plugins.</p><a class="st-button st-button-line" href="#st-get">Get it for Mac</a></li>
           <li><h3>Remove personal data before using ChatGPT</h3><p>Paste the log or message here first. Email addresses, phone numbers, IDs and access tokens are swapped for labels like [EMAIL_1], so the AI can still follow who is who. Check the result before you share it.</p><button class="st-button st-button-line" type="button" data-start-try="log">Mask an example</button></li>
         </ul>
       </div>
@@ -254,7 +256,7 @@ retry 3 of 3, gateway timeout after 30000 ms</textarea>
           <details><summary>Can I lose my work?</summary><p>Drafts are saved in this browser as you type and are there when you come back. Clearing site data or using a private window removes them. Save files to your computer, or use File, then Export workspace, to keep a copy.</p></details>
           <details><summary>What does the website itself see?</summary><p>The page is hosted on GitHub Pages, which receives an ordinary request when the page loads, like any website. Your text isn’t part of that request.</p></details>
           <details><summary>How big can a file be?</summary><p>Up to 5 MB each, with up to 100 files open. Files need to be plain text saved as UTF-8.</p></details>
-          <details><summary>Is this Notepad++?</summary><p>No. It’s an independent editor inspired by it, with no connection to the Notepad++ project. It doesn’t run Notepad++ plugins.</p></details>
+          <details><summary>Is this Notepad++?</summary><p>No. Notepad++ has no Mac version, so this is an independent editor inspired by it, with no connection to the Notepad++ project. It doesn’t run Notepad++ plugins.</p></details>
         </div>
       </div>
     </section>

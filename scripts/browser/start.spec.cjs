@@ -91,5 +91,5 @@ for (const width of [320, 375, 768, 1440]) test(`nothing scrolls sideways at ${w
   await page.goto('/');
   await expect(result(page)).toContainText('[EMAIL_1]');
   expect(await page.locator('#start').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
-  await expect(page.locator('.st-pitch').getByRole('button', {name: 'Open the editor'})).toBeInViewport();
+  await expect(page.locator('.st-pitch').getByRole('link', {name: 'Download Free'})).toBeInViewport();
 });

@@ -57,6 +57,7 @@ test('download links match the released version and images exist',()=>{
   assert.equal(links.length,3);
   for(const [,tag,file] of links){assert.equal(tag,version);assert.equal(file,version);}
   assert.ok(start.includes('version '+version));
+  assert.ok(start.includes('>v'+version.replace(/\.0$/,'')+' • Built for'));
   for(const [,src] of start.matchAll(/src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(__dirname,'../dist',src)),src);
 });
 test('the start page links only to the installers, not to the source code',()=>{

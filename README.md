@@ -30,6 +30,8 @@ New visitors to the web version see a start page where they can try the real too
 
 The page lives between the `PWA_START` markers in `dist/index.html`, with `start-boot.js`, `start-core.js`, `start.js` and `start.css`. After changing the app's look, serve `dist/` on port 4173 and run `node scripts/capture-start.cjs` to retake its screenshots and social preview, then `npm run build:pwa`. The download links must match the version in `package.json`; a test checks this.
 
+The logo is an N whose last stroke is the text cursor. It is drawn in `scripts/brand/mark.svg`; run `node scripts/brand/build-brand.cjs` to redraw every icon in `dist/assets` from it, then retake the screenshots as above.
+
 ## Features
 
 - Multiple documents with independent undo history, rename, duplicate, and close protection.

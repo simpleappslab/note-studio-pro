@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- An N whose last stroke is the text cursor. Use on dark backgrounds only: the cursor is white. -->
+  <defs><linearGradient id="n" gradientUnits="userSpaceOnUse" x1="100" y1="128" x2="330" y2="400"><stop stop-color="#818cf8"/><stop offset=".55" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+  <path d="M94 380V132H164L320 318V380H298L150 206V380Z" fill="url(#n)" stroke="url(#n)" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="336" y="76" width="52" height="360" rx="6" fill="#fff"/>
+  <!-- The cursor's end bars; build-brand.cjs leaves them out of the smallest icons, where they blur. -->
+  <path id="bars" d="M308 76H416a6 6 0 0 1 6 6V106a6 6 0 0 1-6 6H308a6 6 0 0 1-6-6V82a6 6 0 0 1 6-6ZM308 400H416a6 6 0 0 1 6 6V430a6 6 0 0 1-6 6H308a6 6 0 0 1-6-6V406a6 6 0 0 1 6-6Z" fill="#fff"/>
+</svg>

@@ -99,7 +99,7 @@ body[data-theme=contrast] .help-link.active{outline:2px solid var(--accent);outl
 .help-keys td:last-child{white-space:nowrap}
 .help-facts th{width:160px;font-weight:600;color:var(--muted)}
 .help-note{font-size:12.5px;color:var(--muted)}
-.help-logo{display:block;width:100%;max-width:420px;height:auto;margin:0 0 20px;border:1px solid var(--border);border-radius:10px;background:#fff}
+.help-logo{display:block;width:100%;max-width:420px;height:auto;margin:0 0 20px;border:1px solid var(--border);border-radius:10px;background:#09090b}
 .help-placeholder{padding:0 3px;border-radius:3px;background:var(--hit,#fde7a6);color:var(--text);font-weight:600}
 
 @media(max-width:1000px){.sidebar[data-panel=tools]{width:270px;min-width:270px}}

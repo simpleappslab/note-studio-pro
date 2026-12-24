@@ -5,7 +5,7 @@ test('a new visitor can try the tools, then lands in the editor and stays there 
   const outside = [];
   page.on('request', request => { if (!/^(http:\/\/127\.0\.0\.1:4173|data:|blob:)/.test(request.url())) outside.push(request.url()); });
   await page.goto('/');
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('Paste it here. It stays here.');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('Fast as a notepad. Smart as an IDE.');
   await expect(page).toHaveTitle(/^Note Studio Pro: /);
   await expect(result(page)).toContainText('[EMAIL_1]');
   await expect(result(page)).not.toContainText('priya.nair');
@@ -86,10 +86,10 @@ test('PDF Studio opens from the start page', async ({page}) => {
   await expect(page).toHaveURL(/pdf-studio\.html/);
 });
 
-for (const width of [375, 768, 1440]) test(`nothing scrolls sideways at ${width}px`, async ({page}) => {
+for (const width of [320, 375, 768, 1440]) test(`nothing scrolls sideways at ${width}px`, async ({page}) => {
   await page.setViewportSize({width, height: 800});
   await page.goto('/');
   await expect(result(page)).toContainText('[EMAIL_1]');
   expect(await page.locator('#start').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
-  await expect(page.locator('.st-pitch').getByRole('button', {name: 'Open the editor'})).toBeInViewport();
+  await expect(page.locator('.st-pitch').getByRole('link', {name: 'Download Free'})).toBeInViewport();
 });

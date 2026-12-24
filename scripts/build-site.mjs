@@ -20,7 +20,7 @@ ${footerLinks(up)}
 export const footerLinks = up => `<nav aria-label="Site"><div><h2>App</h2><a href="${up}download/">Download</a><a href="${up}news/">What’s new</a><a href="${up}help/">Help</a><a href="${up}about/">About</a></div><div><h2>Free tools</h2><a href="${up}json-formatter/">JSON formatter</a><a href="${up}diff-checker/">Diff checker</a><a href="${up}notepad-plus-plus-for-mac/">Notepad++ for Mac</a></div></nav>`;
 
 function shortcutTables(index, help) {
-  const text = html => html.replace(/<[^>]+>/g, '');
+  const text = html => { if (/[<>]/.test(html)) throw Error('Tool names must be plain text: ' + html); return html; };
   const mac = keys => keys.replace(/Ctrl/g, '⌘').replace(/Alt/g, '⌥');
   const table = (name, rows) => `<h3>${name}</h3><table class="sp-keys"><thead><tr><th scope="col">Action</th><th scope="col">Windows</th><th scope="col">Mac</th></tr></thead><tbody>${rows.map(([label, keys, macKeys]) => `<tr><th scope="row">${label}</th><td><kbd>${keys}</kbd></td><td><kbd>${macKeys || mac(keys)}</kbd></td></tr>`).join('')}</tbody></table>`;
   const groups = [...index.matchAll(/<section class="tool-group" data-group="([a-z]+)">([\s\S]*?)<\/section>/g)].map(([, , html]) => [

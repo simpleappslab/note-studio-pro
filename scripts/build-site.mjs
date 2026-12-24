@@ -75,7 +75,7 @@ ${robots}${url ? `<link rel="canonical" href="${url}">
 <script src="${up}${tag('site.js')}"></script>
 ${head}</head>
 <body><div class="start">
-<header class="st-mast"><div class="st-wrap st-bar"><a class="st-brand" href="${up}#start"><img src="${up}assets/pwa-icon-192.png" alt="" width="34" height="34">Note Studio Pro</a>${nav(up, current)}<a class="st-button st-button-quiet" href="${up}#editor">Open the editor</a></div></header>
+<header class="st-mast"><div class="st-wrap st-bar"><a class="st-brand" href="${up}#start"><img src="${up}assets/note-studio-pro-mark-112.png" alt="" width="34" height="34">Note Studio Pro</a>${nav(up, current)}<a class="st-button st-button-quiet" href="${up}#editor">Open the editor</a></div></header>
 ${main}
 ${footer(up)}
 </div></body>

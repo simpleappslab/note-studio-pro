@@ -1,5 +1,4 @@
 from pathlib import Path
-from PIL import Image
 import argparse
 import hashlib, json, re, shutil, subprocess, zipfile
 
@@ -73,11 +72,10 @@ async function openEditor() {
 }
 ''')
 
-# Resize the supplied brand symbol for Chrome's required icon sizes.
+# The icons are drawn for each size by scripts/brand/build-brand.cjs.
 (build / 'icons').mkdir(parents=True, exist_ok=True)
-mark = Image.open(source / 'assets' / 'note-studio-pro-mark.png').convert('RGBA')
 for size in [16, 32, 48, 128]:
-    mark.resize((size, size), Image.Resampling.LANCZOS).save(build / 'icons' / f'icon{size}.png')
+    shutil.copy2(source / 'assets' / f'icon{size}.png', build / 'icons' / f'icon{size}.png')
 
 (build / 'privacy.html').write_text('''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Note Studio Pro — Privacy</title>

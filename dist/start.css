@@ -27,7 +27,6 @@ html[data-start]{background:#fff}html[data-start][data-theme=dark]{background:#1
 .st-mast :focus-visible,.st-pitch :focus-visible,.st-foot :focus-visible{outline-color:var(--mast-accent)}
 .st-bar{display:flex;align-items:center;gap:28px;min-height:76px}
 .st-brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:18px;white-space:nowrap}
-.st-brand img{border-radius:8px}
 .st-bar .st-button{white-space:nowrap}
 .st-nav{display:flex;gap:26px;margin-left:auto}
 .start .st-nav a{color:var(--mast-muted);text-decoration:none;font-size:16px;padding:10px 0}

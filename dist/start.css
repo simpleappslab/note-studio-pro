@@ -100,6 +100,12 @@ html:is([data-theme=dark],[data-theme=contrast]) .st-for-light,html:not([data-th
 .st-more li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;border-top:1px solid var(--border);line-height:1.35}
 .start kbd{font:500 14px/1.2 "Recursive Variable",ui-monospace,monospace;font-variation-settings:"MONO" 1;letter-spacing:0;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:4px 7px;margin:0;opacity:1;white-space:nowrap}
 
+/* Jobs: one ruled row each, so the headings read as a list you can scan */
+.st-jobs li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 236px;gap:12px 44px;align-items:center;padding:26px 0;border-top:1px solid var(--border)}
+.st-jobs li:last-child{border-bottom:1px solid var(--border)}
+.start .st-jobs h3{font-size:21px;font-weight:750;line-height:1.25;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.st-jobs p{color:var(--muted);max-width:62ch}
+
 .st-lead-short{margin-bottom:32px}
 .st-themes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
 .start .st-theme{display:grid;gap:12px;padding:0;border:0;background:transparent;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
@@ -141,6 +147,7 @@ body[data-theme=contrast] :is(.st-mast,.st-section,.st-foot){border-bottom:1px s
   .st-lead,.st-faq{grid-template-columns:minmax(0,1fr)}.st-lead .st-button{grid-column:1}
   .st-duo{grid-template-columns:minmax(0,1fr);gap:72px;margin-top:80px}.st-duo p{min-height:0}
   .st-duo-single>div{display:block}
+  .st-jobs li{grid-template-columns:minmax(0,1fr) auto}.st-jobs h3{align-self:end}.st-jobs p{grid-column:1;grid-row:2}.st-jobs .st-button{grid-column:2;grid-row:1/3}
   .st-more,.st-privacy dl{gap:36px 40px}
   .st-more{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .st-privacy dl{grid-template-columns:minmax(0,1fr)}
@@ -164,6 +171,7 @@ body[data-theme=contrast] :is(.st-mast,.st-section,.st-foot){border-bottom:1px s
   .st-section{padding:72px 0}
   .st-more{grid-template-columns:minmax(0,1fr)}
   .st-themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.st-theme-page{height:104px}
+  .st-jobs li{grid-template-columns:minmax(0,1fr)}.st-jobs .st-button{grid-column:1;grid-row:3;justify-self:start;margin-top:4px}
   .st-ways li{flex-direction:column;align-items:flex-start}
   .st-ways .st-button{min-width:0}
 }

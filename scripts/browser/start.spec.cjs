@@ -60,6 +60,26 @@ test('tools open over the start page, shortcuts leave hidden documents alone, an
   await expect(page.locator('#editor .CodeMirror-code')).toContainText('from disk');
 });
 
+test('the jobs list starts each tool on this page', async ({page}) => {
+  await page.goto('/');
+  const jobs = page.locator('.st-jobs'), input = page.getByLabel('Your text');
+  await jobs.getByRole('button', {name: 'Try a broken example'}).click();
+  await expect(page.locator('#st-result-title')).toHaveText('This JSON has a mistake');
+  await expect(page.locator('.st-bench')).toBeInViewport();
+  await jobs.getByRole('button', {name: 'Format my JSON'}).click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('');
+  await page.keyboard.insertText('{"a":[1,2]}');
+  await expect(page.locator('#st-result-title')).toHaveText(/^Valid JSON/);
+  await jobs.getByRole('button', {name: 'Mask an example'}).click();
+  await expect(result(page)).toContainText('[EMAIL_1]');
+  await jobs.getByRole('button', {name: 'Open the diff checker'}).click();
+  await expect(page.locator('#diff-dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await jobs.getByRole('button', {name: 'Start a note'}).click();
+  await expect(page.locator('#start')).toBeHidden();
+});
+
 test('PDF Studio opens from the start page', async ({page}) => {
   await page.goto('/');
   await page.getByRole('button', {name: 'Open PDF Studio'}).click();

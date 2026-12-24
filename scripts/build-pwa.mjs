@@ -2,6 +2,7 @@ import {readFile,writeFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {isSiteFile} from './build-site.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const dist=process.argv[2]?path.resolve(process.argv[2]):path.join(root,'dist');
 const marker=/<meta name="note-studio-build" content="[^"]*">/;
@@ -15,7 +16,7 @@ async function walk(directory){
  }
  return files;
 }
-const files=(await walk(dist)).sort();
+const files=(await walk(dist)).filter(file=>!isSiteFile(path.relative(dist,file).split(path.sep).join('/'))).sort();
 const rows=[];
 for(const file of files){
  let bytes=await readFile(file);

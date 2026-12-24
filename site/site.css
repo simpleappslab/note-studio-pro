@@ -1,0 +1,67 @@
+/* Pages around the editor. scripts/build-site.mjs puts the shared start page styles in front of this file. */
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}
+[hidden]{display:none!important}
+html[data-start] .start{position:static;overflow:visible}
+html{scroll-padding-top:24px}
+.start .st-brand{color:var(--mast-text);text-decoration:none}
+.start .st-nav a[aria-current]{color:var(--mast-text);text-decoration:underline;text-decoration-color:var(--mast-accent);text-decoration-thickness:2px;text-underline-offset:8px}
+.sp-head{padding-bottom:64px}
+.sp-head h1{max-width:17em;font-size:clamp(32px,4.6vw,60px);font-weight:800;line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.sp-head .sp-lead{margin-top:18px;max-width:38em;font-size:19px;color:var(--mast-muted);text-wrap:pretty}
+.sp-head .st-actions{justify-content:flex-start;margin-top:30px}
+.sp-head .st-bench{margin-top:44px}
+.sp-head .st-button-main{background:#fff;color:#09090b}
+.sp-head .st-bench .st-button-main{background:var(--action);color:var(--action-text)}
+.sp-head .st-bench .st-textlink{color:var(--accent-strong)}
+
+.sp-body{display:grid;grid-template-columns:220px minmax(0,760px);gap:0 88px;padding:72px 0 112px}
+.sp-toc{align-self:start;position:sticky;top:28px;font-size:16px}
+.sp-toc p{font-weight:700}
+.sp-toc a{display:block;padding:7px 0;text-decoration:none;line-height:1.35}
+.start .sp-toc a{color:var(--muted)}.start .sp-toc a:hover{color:var(--accent-strong);text-decoration:underline;text-underline-offset:4px}
+.sp-text section+section{margin-top:64px}
+.sp-text h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:16px}
+.sp-text h3{font-size:20px;margin:28px 0 6px}
+.sp-text p+p,.sp-text p+ul,.sp-text p+ol,.sp-text ul+p,.sp-text ol+p,.sp-text p+pre,.sp-text pre+p,.sp-text p+.sp-scroll{margin-top:16px}
+.start .sp-text :is(ul,ol):not(.st-ways,.sp-line){list-style:disc;padding-left:22px;margin:0}
+.start .sp-text ol{list-style:decimal!important}
+.sp-text section>p+ul,.sp-text section>p+ol,.sp-text section>ul+p{margin-top:16px!important}
+.sp-text li+li:not(.st-ways li,.sp-line li){margin-top:9px}
+.sp-text .st-ways .st-button{min-width:236px}
+.sp-text .st-ways .is-yours{padding-inline:20px;margin-inline:-20px;border-radius:10px;background:var(--accent-soft);border-color:transparent}
+.sp-text .st-ways .is-yours .st-button{background:var(--action);color:var(--action-text);border-color:transparent}
+.sp-note,.sp-date{color:var(--muted)}.sp-date+h2{margin-top:4px}
+.sp-text .sp-note{margin-top:20px}
+.sp-text code{font-family:"Recursive Variable",ui-monospace,monospace;font-variation-settings:"MONO" 1;font-size:.92em;overflow-wrap:anywhere}
+.sp-text pre{margin:0;padding:16px 18px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow-x:auto}.sp-text pre code{overflow-wrap:normal}
+.sp-scroll{overflow-x:auto}
+.sp-text table{width:100%;border-collapse:collapse;font-size:16px}
+.sp-text :is(th,td){padding:11px 20px 11px 0;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;line-height:1.45}
+.sp-text tbody th{font-weight:600}.sp-text thead th{color:var(--muted);font-weight:600}
+.sp-text table.sp-keys{table-layout:fixed;margin-bottom:8px}.sp-keys th:first-child{width:46%}
+.sp-text .st-faq-list{border-bottom:1px solid var(--border)}
+.st-faq-list details{border-top:1px solid var(--border)}
+.st-faq-list summary{padding:17px 0;font-size:18px;font-weight:650;cursor:pointer}
+.st-faq-list details p{padding:0 0 20px;color:var(--muted)}
+.sp-line li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--border)}
+.sp-line time{color:var(--muted)}
+
+/* Tool panes */
+.sp-head .st-pane{height:300px}
+.sp-diff{border-top:1px solid var(--border)}.sp-diff .st-output{max-height:340px}
+.sp-check{display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer}.sp-check input{width:18px;height:18px;accent-color:var(--accent)}
+.sp-diff pre span{display:block;padding:0 8px;margin:0 -8px;border-radius:3px;min-height:1.75em}
+.sp-diff .is-add{background:color-mix(in srgb,#16a34a 20%,var(--bg))}.sp-diff .is-del{background:color-mix(in srgb,#dc2626 18%,var(--bg))}
+.st-output .sp-here{padding:0 3px;border-radius:3px;background:var(--syn-error);color:var(--bg);font-weight:700}
+.st-output .st-problem{margin-bottom:14px}
+
+@media(max-width:1000px){.sp-body{grid-template-columns:minmax(0,1fr);padding:56px 0 88px}.sp-toc{position:static;margin-bottom:48px;padding-bottom:24px;border-bottom:1px solid var(--border)}}
+@media(max-width:680px){
+  .sp-head{padding-bottom:44px}.sp-head .sp-lead{font-size:17px}
+  .sp-head .st-actions{align-items:stretch}
+  .sp-head .st-pane{height:240px}
+  .sp-head .st-bench-actions,.sp-text .st-ways .st-button{width:100%}.sp-head .st-bench-actions .st-button{flex:1 1 100%}
+  .sp-line li{grid-template-columns:minmax(0,1fr)}
+  .sp-text section+section{margin-top:52px}
+}
+@media(max-width:420px){.sp-text :is(th,td){padding-right:8px;font-size:15px;overflow-wrap:anywhere}.sp-text td kbd{padding-inline:5px;font-size:12px}.sp-keys th:first-child{width:40%}.sp-keys th:nth-child(2){width:33%}}

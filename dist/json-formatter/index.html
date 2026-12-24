@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-start data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paste JSON to format, minify or validate it. Errors show the exact line and column. Runs in your browser, so nothing is uploaded.">
+<title>JSON formatter and validator that keeps data on your device</title>
+<link rel="canonical" href="https://simpleappslab.github.io/note-studio-pro/json-formatter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Note Studio Pro">
+<meta property="og:url" content="https://simpleappslab.github.io/note-studio-pro/json-formatter/">
+<meta property="og:title" content="JSON formatter and validator that keeps data on your device">
+<meta property="og:description" content="Paste JSON to format, minify or validate it. Errors show the exact line and column. Runs in your browser, so nothing is uploaded.">
+<meta property="og:image" content="https://simpleappslab.github.io/note-studio-pro/assets/start/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Note Studio Pro. Fast as a notepad. Smart as an IDE.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/icon32.png">
+<link rel="preload" href="../vendor/fonts/recursive-latin-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=580b9244f8">
+<script src="../site.js?v=13a3a42955"></script>
+<script defer src="../json-preview-core.js"></script>
+</head>
+<body><div class="start">
+<header class="st-mast"><div class="st-wrap st-bar"><a class="st-brand" href="../#start"><img src="../assets/pwa-icon-192.png" alt="" width="34" height="34">Note Studio Pro</a><nav class="st-nav" aria-label="Main"><a href="../#st-features">Features</a><a href="../download/">Download</a><a href="../help/">Help</a><a href="../news/">News</a><a href="../about/">About</a></nav><a class="st-button st-button-quiet" href="../#editor">Open the editor</a></div></header>
+<main><div class="st-hero sp-head"><div class="st-wrap"><h1>JSON formatter and validator</h1><p class="sp-lead">Paste JSON to see it indented, or to find the exact line that breaks it. It runs on this page and nothing is uploaded.</p>
+<div class="st-bench" id="json-tool" role="group" aria-label="JSON formatter">
+<div class="st-panes"><div class="st-pane"><label class="st-pane-title" for="json-in">Your JSON</label><textarea id="json-in" spellcheck="false" autocomplete="off" autocapitalize="off">{"order":10482,"status":"paid","customer":{"name":"Priya Nair","city":"Pune"},"items":[{"sku":"LAMP-01","quantity":1,"price":38.50},{"sku":"NOTE-A5","quantity":3,"price":6.25}],"total":57.25}</textarea></div>
+<div class="st-pane st-pane-result"><div class="st-pane-title"><span id="json-status" role="status">Result</span><span class="st-views" role="group" aria-label="Layout"><button type="button" data-json="format" aria-pressed="true">Formatted</button><button type="button" data-json="minify" aria-pressed="false">Minified</button></span></div><div class="st-output" id="json-out" tabindex="0" role="region" aria-label="Result"></div></div></div>
+<div class="st-bench-foot"><p>Works on up to 1 MB here. The editor takes files up to 5 MB.</p><div class="st-bench-actions"><button class="st-button st-button-main" type="button" data-copy="json">Copy result</button><button class="st-button st-button-line" type="button" data-json-sample>Try broken JSON</button><a class="st-button st-button-line" href="../#editor">Open the editor</a></div></div></div></div></div>
+<div class="st-wrap sp-body"><nav class="sp-toc" aria-label="On this page"><p>On this page</p><a href="#mistakes">Five mistakes that break JSON</a><a href="#numbers">Long numbers stay exact</a><a href="#more">More JSON tools in the editor</a><a href="#faq">Questions</a></nav><div class="sp-text">
+<section><h2 id="mistakes">Five mistakes that break JSON</h2>
+<div class="sp-scroll" tabindex="0" role="region" aria-labelledby="mistakes"><table><thead><tr><th scope="col">Mistake</th><th scope="col">Breaks</th><th scope="col">Works</th></tr></thead><tbody>
+<tr><td>A comma after the last item</td><td><code>["a", "b",]</code></td><td><code>["a", "b"]</code></td></tr>
+<tr><td>Single quotes</td><td><code>{'id': 7}</code></td><td><code>{"id": 7}</code></td></tr>
+<tr><td>A name without quotes</td><td><code>{id: 7}</code></td><td><code>{"id": 7}</code></td></tr>
+<tr><td>A comment</td><td><code>{"id": 7} // user</code></td><td><code>{"id": 7}</code></td></tr>
+<tr><td>Values from another language</td><td><code>{"ok": True, "x": None}</code></td><td><code>{"ok": true, "x": null}</code></td></tr>
+</tbody></table></div></section>
+<section><h2 id="numbers">Long numbers stay exact</h2>
+<p>Many formatters read your JSON and write it out again. JavaScript can’t hold very long whole numbers exactly, so an ID such as 12345678901234567890 can come back as 12345678901234567000. This one only changes the spacing. Your numbers and the order of your fields stay as they were.</p></section>
+<section><h2 id="more">More JSON tools in the editor</h2>
+<ul><li>Browse a document as a tree or a grid with <kbd data-key>Alt Y</kbd>.</li><li>Turn an example into JSON Schema, OpenAPI or Swagger with <kbd data-key>Alt ⇧ J</kbd>.</li><li>Escape text as a JSON string with <kbd data-key>Alt Q</kbd>, and turn it back with <kbd data-key>Alt ⇧ Q</kbd>.</li><li>Compare two responses in the <a href="../diff-checker/">diff checker</a>.</li></ul></section>
+<section><h2 id="faq">Questions</h2><div class="st-faq-list"><details><summary>Is it safe to paste production data here?</summary><p>The formatting happens in this tab. The page can’t send your text to another site, and there is no save or share link that someone else could open. Your company may still have its own rules about where data can be pasted.</p></details><details><summary>What is the difference between formatting and validating?</summary><p>Formatting changes the spacing so JSON is easy to read. Validating checks that it follows the rules. This page does both as you type.</p></details><details><summary>Does it work offline?</summary><p>The formatter in the <a href="../#editor">editor</a> does, once the header says “Available offline”.</p></details></div></section></div></div></main>
+<footer class="st-foot"><div class="st-wrap st-foot-grid">
+<div><p class="st-foot-line">Fast as a notepad. <br><em>Smart as an IDE.</em></p><a class="st-button st-button-main" href="../#editor">Open the editor</a></div>
+<nav aria-label="Site"><div><h2>App</h2><a href="../download/">Download</a><a href="../news/">What’s new</a><a href="../help/">Help</a><a href="../about/">About</a></div><div><h2>Free tools</h2><a href="../json-formatter/">JSON formatter</a><a href="../diff-checker/">Diff checker</a><a href="../notepad-plus-plus-for-mac/">Notepad++ for Mac</a></div></nav>
+</div><div class="st-wrap st-foot-end"><p>Note Studio Pro is an independent app. It isn’t connected to the Notepad++ project.</p></div></footer>
+</div></body>
+</html>

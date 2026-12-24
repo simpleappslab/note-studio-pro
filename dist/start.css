@@ -108,11 +108,11 @@ html:is([data-theme=dark],[data-theme=contrast]) .st-for-light,html:not([data-th
 .st-duo-single>div{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:56px}
 .st-duo-single .st-shot{grid-row:1/5}.st-duo-single h2{align-self:end}.st-duo-single p{min-height:0}.st-duo-single .st-button{justify-self:start;align-self:start}
 
-.st-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 56px}
-.st-more-head{grid-column:1/-1}
-.st-more-head p{margin-top:12px;color:var(--muted)}
-.start h3{font-size:18px;font-weight:700;margin-bottom:8px}
-.st-more li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;border-top:1px solid var(--border);line-height:1.35}
+.st-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 56px}
+.st-feats li{display:flex;flex-direction:column;align-items:flex-start;padding:26px 0 30px;border-top:1px solid var(--border)}
+.start h3{font-size:19px;font-weight:700;letter-spacing:-.005em;margin-bottom:8px}
+.st-feats p{color:var(--muted);margin-bottom:16px}.st-feats kbd{margin-top:auto}
+.st-feats-more{padding-top:26px!important;border-top:1px solid var(--border)}
 .start kbd{font:500 14px/1.2 "Recursive Variable",ui-monospace,monospace;font-variation-settings:"MONO" 1;letter-spacing:0;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:4px 7px;margin:0;opacity:1;white-space:nowrap}
 
 /* Jobs: one ruled row each, so the headings read as a list you can scan */
@@ -149,10 +149,18 @@ html:is([data-theme=dark],[data-theme=contrast]) .st-for-light,html:not([data-th
 
 .st-foot{padding:80px 0 44px}
 .st-foot-line{font-size:clamp(24px,4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
-.st-foot .st-button-main{margin:26px 0 64px}
-.st-foot nav{display:flex;flex-wrap:wrap;gap:4px 28px}
-.start .st-foot nav :is(a,button){padding:10px 0;border:0;background:none;color:var(--mast-muted);font-size:16px;text-decoration:none;cursor:pointer}
+.st-foot .st-button-main{margin-top:26px}
+.st-foot-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px 80px;align-items:start}
+.st-foot nav{display:flex;flex-wrap:wrap;gap:36px 56px}
+.start .st-foot nav h2{margin-bottom:8px;font-size:15px;font-weight:700;letter-spacing:0}
+.start .st-foot nav :is(a,button){display:block;padding:7px 0;border:0;background:none;color:var(--mast-muted);font-size:16px;text-align:left;text-decoration:none;cursor:pointer}
 .start .st-foot nav :is(a,button):hover{color:var(--mast-text);text-decoration:underline;text-underline-offset:5px}
+.st-foot-end{margin-top:64px;padding-top:22px;border-top:1px solid var(--mast-border);font-size:15px;color:var(--mast-muted)}
+
+.st-news{padding:30px 0;border-block:1px solid var(--border)}
+.st-news .st-wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px}
+.st-news p{color:var(--muted)}.start .st-news h2{flex:1 1 420px;font-size:19px;font-weight:700;letter-spacing:-.005em;line-height:1.35}
+.start .st-jobs h3 a{color:inherit;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
 body[data-theme=contrast] :is(.st-mast,.st-section,.st-foot){border-bottom:1px solid #fff}
 body[data-theme=contrast] :is(.st-mast,.st-hero,.st-foot){--mast:#000;--mast-text:#fff;--mast-muted:#fff;--mast-border:#fff;--mast-accent:#ffe600}
 body[data-theme=contrast] .st-hero::before{display:none}
@@ -160,23 +168,27 @@ body[data-theme=contrast] :is(.st-pitch h1 em,.st-foot-line em){background:none;
 
 @media(max-width:1000px){
   .st-pitch{margin-bottom:56px}
+  .st-foot-grid{grid-template-columns:minmax(0,1fr)}
   .st-bench-foot{flex-direction:column;align-items:flex-start}
   .st-lead,.st-faq{grid-template-columns:minmax(0,1fr)}.st-lead .st-button{grid-column:1}
   .st-duo{grid-template-columns:minmax(0,1fr);gap:72px;margin-top:80px}.st-duo p{min-height:0}
   .st-duo-single>div{display:block}
   .st-jobs li{grid-template-columns:minmax(0,1fr) auto}.st-jobs h3{align-self:end}.st-jobs p{grid-column:1;grid-row:2}.st-jobs .st-button{grid-column:2;grid-row:1/3}
-  .st-more,.st-privacy dl{gap:36px 40px}
-  .st-more{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .st-privacy dl{gap:36px 40px}
+  .st-feats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
   .st-privacy dl{grid-template-columns:minmax(0,1fr)}
   .st-themes{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+@media(max-width:880px){
+  .st-bar{flex-wrap:wrap}.st-nav{order:3;width:100%;justify-content:flex-start;gap:28px;margin:0}.start .st-nav a{padding:8px 0 10px;font-size:15px}
+  .st-bar{min-height:64px;justify-content:space-between;gap:12px}
+  .st-hero{padding-top:138px}.st-mast{margin-bottom:-110px}
+}
 @media(max-width:680px){
+  .st-nav{justify-content:space-between;gap:8px}.st-hero{padding-bottom:48px}
   html[data-start] .start{font-size:16px}
   .st-wrap{width:calc(100% - 36px)}
-  .st-nav{display:none}
-  .st-bar{min-height:64px;justify-content:space-between;gap:12px}
   .st-brand{font-size:16px;gap:8px;white-space:normal;line-height:1.2}.start .st-button-quiet{font-size:15px;padding:6px 12px}
-  .st-hero{padding:98px 0 48px}.st-mast{margin-bottom:-64px}
   .st-pitch h1{font-size:clamp(28px,10.4vw,72px)}
   .st-sub{font-size:17px}
   .st-points{flex-direction:column;align-items:center}.st-points li+li::before{content:none}
@@ -188,12 +200,13 @@ body[data-theme=contrast] :is(.st-pitch h1 em,.st-foot-line em){background:none;
   .start textarea{font-size:16px}
   .st-bench-foot{padding:16px}
   .st-section{padding:72px 0}
-  .st-more{grid-template-columns:minmax(0,1fr)}
+  .st-feats{grid-template-columns:minmax(0,1fr)}
   .st-themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.st-theme-page{height:104px}
   .st-jobs li{grid-template-columns:minmax(0,1fr)}.st-jobs .st-button{grid-column:1;grid-row:3;justify-self:start;margin-top:4px}
   .st-ways li{flex-direction:column;align-items:flex-start}
   .st-ways .st-button{min-width:0}
 }
+@media(max-width:360px){.start .st-nav a{font-size:14px}.st-badge{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.st-reveal,.st-badge i::after{animation:none}}
 /* Framing for the social preview image, set only by scripts/capture-start.cjs */
 .st-social :is(.st-mast .st-button,.st-nav){visibility:hidden}.st-social :is(.st-actions,.st-why,.st-try,.st-bench){display:none}

@@ -5,6 +5,7 @@
     log: '2026-12-21 09:14:02 ERROR checkout failed\nname=Priya Nair email=priya.nair@example.com\nphone=202-555-0134 customer_id=CUS-88214\nauthorization: Bearer demo.8fK2mQ9xLw.token\nretry 3 of 3, gateway timeout after 30000 ms',
     json: '{"order":10482,"status":"paid","customer":{"name":"Priya Nair","email":"priya.nair@example.com"},"items":[{"sku":"LAMP-01","quantity":1,"price":38.50},{"sku":"NOTE-A5","quantity":3,"price":6.25}],"total":57.25}',
     table: 'Region,Q1,Q2,Q3\nNorth,1840,2015,2230\nSouth,1322,1410,1385\nWest,960,1204,1511',
+    broken: '{\n  "order": 10482,\n  "status": "paid",\n  "items": ["LAMP-01", "NOTE-A5",],\n  "total": 57.25\n}',
     own: ''
   };
   const NOTES = {
@@ -102,7 +103,7 @@
     function update(animate = false) { clearTimeout(timer); current = NoteStart.analyse(input.value); view = 0; draw(animate); }
     function choose(name, focus) {
       input.value = SAMPLES[name]; input.scrollTop = 0;
-      page.querySelectorAll('[data-sample]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sample === name)));
+      page.querySelectorAll('[data-sample]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sample === (name === 'broken' ? 'own' : name))));
       update(true); if (focus) input.focus();
     }
     function open() {
@@ -124,6 +125,11 @@
     page.addEventListener('click', event => {
       const target = event.target.closest('a,button'); if (!target) return;
       if (target.dataset.sample) choose(target.dataset.sample, target.dataset.sample === 'own');
+      else if (target.dataset.startTry) {
+        choose(target.dataset.startTry);
+        page.querySelector('.st-bench').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+        input.focus({preventScroll: true});
+      }
       else if ('startOpen' in target.dataset) close();
       else if ('startInstall' in target.dataset) dispatch('install-app');
       else if (target.dataset.startRun) dispatch(target.dataset.startRun);

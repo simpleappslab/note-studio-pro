@@ -16,6 +16,14 @@ async function walk(directory){
  }
  return files;
 }
+// Browsers refresh an installed app's icon only when its address changes, so each address carries the file's hash.
+const manifestFile=path.join(dist,'app.webmanifest');
+const manifest=JSON.parse(await readFile(manifestFile,'utf8'));
+for(const icon of manifest.icons){
+ const src=icon.src.split('?')[0];
+ icon.src=src+'?v='+createHash('sha256').update(await readFile(path.join(dist,src))).digest('hex').slice(0,8);
+}
+await writeFile(manifestFile,JSON.stringify(manifest,null,2)+'\n');
 const files=(await walk(dist)).filter(file=>!isSiteFile(path.relative(dist,file).split(path.sep).join('/'))).sort();
 const rows=[];
 for(const file of files){

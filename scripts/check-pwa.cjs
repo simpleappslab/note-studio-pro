@@ -62,6 +62,13 @@ test('PWA manifest installs from root and GitHub project subpaths',()=>{
  assert.ok(manifest.icons.some(x=>x.sizes==='512x512'));
  assert.ok(manifest.icons.some(x=>x.purpose==='maskable'));
 });
+test('installed apps see a new icon address whenever an icon changes',()=>{
+ const manifest=JSON.parse(fs.readFileSync(path.join(dist,'app.webmanifest'),'utf8'));
+ for(const {src}of manifest.icons){
+  const [name,query]=src.split('?');
+  assert.equal(query,'v='+createHash('sha256').update(fs.readFileSync(path.join(dist,name))).digest('hex').slice(0,8),name);
+ }
+});
 test('precache contains all public bundled files and verifies actual bytes',()=>{
  const h=harness();
  const entries=new Map(h.info.ASSETS.map(asset=>[asset.url,asset]));

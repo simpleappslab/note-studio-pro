@@ -102,14 +102,16 @@ ${shortcutTables}</section>
   h1: 'What’s new',
   lead: 'What changed in each version, newest first.',
   body: `
+<section><p class="sp-date"><time datetime="2027-01-01">1 January 2027</time></p><h2 id="v1101">1.10.1: a new icon</h2>
+<p>The Windows and Mac apps now have the new Note Studio Pro icon, and the editor shows the new logo. The tools are the same as in 1.10.0.</p>
+<p><a href="../download/">Download 1.10.1</a></p></section>
 <section><p class="sp-date"><time datetime="2026-12-23">23 December 2026</time></p><h2 id="v1100">1.10.0: themes, a Tools panel and security fixes</h2>
 <p>If you use the desktop app, please install this one. It fixes the problems found in a security review of the whole app.</p>
 <ul><li>Five themes: Light, Dark, High contrast, Paper and Ocean. The app can also follow your computer’s setting.</li>
 <li>A Tools panel that groups every tool, each with its own shortcut.</li>
 <li>Masking now also covers access tokens, common API keys, private keys, passwords inside links, payment card numbers and Aadhaar numbers.</li>
 <li>A specially made Markdown file can no longer freeze the app.</li>
-<li>In the desktop app, links to other sites always open in your browser.</li></ul>
-<p><a href="../download/">Download 1.10.0</a></p></section>
+<li>In the desktop app, links to other sites always open in your browser.</li></ul></section>
 <section><p class="sp-date"><time datetime="2026-11-29">29 November 2026</time></p><h2 id="v190">1.9.0: the first Windows and Mac installers</h2>
 <ul><li>Note Studio Pro became a desktop app for 64-bit Windows and for Macs with Apple silicon or Intel.</li>
 <li>JSON opens as a tree, and text can be turned into a JSON string and back.</li>

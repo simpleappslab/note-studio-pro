@@ -9,6 +9,7 @@ await cp('dist', new URL('dist/', target), { recursive: true });
 for (const name of siteFiles) await rm(new URL(`dist/${name}`, target), { recursive: true, force: true });
 await mkdir(new URL('desktop/', target), { recursive: true });
 await cp('desktop/main.cjs', new URL('desktop/main.cjs', target));
+await cp('desktop/icon-mac.png', new URL('desktop/icon-mac.png', target));
 await writeFile(new URL('package.json', target), JSON.stringify({
   name: 'note-studio-pro',
   productName: 'Note Studio Pro',
@@ -25,7 +26,7 @@ await writeFile(new URL('package.json', target), JSON.stringify({
     win: { target: 'nsis', icon: 'dist/assets/pwa-icon-512.png' },
     mac: {
       target: 'dmg',
-      icon: 'dist/assets/pwa-icon-512.png',
+      icon: 'desktop/icon-mac.png',
       category: 'public.app-category.productivity',
       identity: '-',
     },

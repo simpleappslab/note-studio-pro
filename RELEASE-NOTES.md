@@ -1,20 +1,11 @@
-# Note Studio Pro 1.10.0
+# Note Studio Pro 1.10.1
 
-This release fixes the problems found in a full security audit. If you use the desktop app, please update.
+This release brings the new Note Studio Pro logo to the Windows and macOS apps. The tools are the same as in 1.10.0.
 
-## Security fixes
+- The app icon is new in the Dock, the Windows taskbar and the installers.
+- The title bar, About page and install window show the new logo.
 
-- **PDF Studio:** pages, text and form values you delete no longer stay hidden inside the saved PDF. PDFs saved without a password by earlier versions may still contain them. To clean one, open it, make any edit and save it again.
-- **Mask for AI:** it now also masks access tokens, common API keys, private keys, passwords in links, payment card numbers and Aadhaar numbers. Please still read the masked copy before you share it.
-- **Editor:** a small, specially made Markdown file can no longer freeze the app.
-- **Desktop app:** links to other websites always open in your browser, and the app refuses permissions it does not need. It now uses Electron 45.8.2.
-- **Checksums:** SHA256SUMS.txt now covers the installers as well as the ZIPs.
-
-## New since 1.9.0
-
-- Five colour themes: Light, Dark, High contrast, Paper and Ocean.
-- A Tools panel that groups every tool, with a keyboard shortcut for each one.
-- Help and About pages that work offline.
+If you still use 1.9.0 or earlier, please update. Version 1.10.0 fixed the problems found in a full security audit.
 
 ## Downloads
 

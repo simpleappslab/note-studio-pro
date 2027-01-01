@@ -59,3 +59,10 @@ test('the JSON checker agrees with JSON.parse and points at the mistake',()=>{
  }
  assert.equal(minify('{\n  "a b": 12345678901234567890,\n  "c": "x \\" y"\n}'),'{"a b":12345678901234567890,"c":"x \\" y"}');
 });
+test('the public address follows the one set in GitHub Pages',async()=>{
+ const {HOME,siteAddress}=await import('../site/config.mjs');
+ assert.equal(siteAddress('http://notes.example.com'),'https://notes.example.com/');
+ assert.equal(siteAddress('https://notes.example.com/'),'https://notes.example.com/');
+ assert.equal(siteAddress('https://name.github.io/repo'),'https://name.github.io/repo/');
+ for(const nothing of [undefined,'',' '])assert.equal(siteAddress(nothing),HOME);
+});

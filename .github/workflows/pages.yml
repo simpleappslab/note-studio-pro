@@ -27,6 +27,12 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Use the address set under Settings > Pages, a custom domain included
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: echo "NOTE_STUDIO_SITE_URL=$BASE_URL" >> "$GITHUB_ENV"
       - run: npm run build:pwa
       - run: npm run check
       - run: npm test
@@ -34,7 +40,6 @@ jobs:
         run: |
           node scripts/stage-note-site.mjs
           node scripts/build-pwa.mjs note-site
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: note-site

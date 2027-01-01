@@ -38,7 +38,7 @@ The logo is an N whose last stroke is the text cursor. It is drawn in `scripts/b
 
 The start page links to Download, Help, News, About, a JSON formatter, a diff checker and a page for people looking for Notepad++ on a Mac. Their text is in `site/pages.mjs`, with `site/site.css` and `site/site.js`. `npm run build:site` writes them to `dist/<page>/`, together with `sitemap.xml` and `404.html`. Don't edit the built files. Shortcut tables come from the app's own Tools panel, so they can't fall out of step.
 
-To move the site to another address, change `SITE_URL` in `site/config.mjs` and rebuild. For a new version, add an entry to the `news` page. The pages need a connection and are left out of the offline app and the desktop app.
+The publish workflow writes canonical links, the sitemap and social previews for the address set under **Settings › Pages**. After changing the custom domain there, run **Publish PWA to GitHub Pages** once. Browsers keep drafts separately for each address, so they don't move to a new one: press Ctrl K and choose **Export workspace backup** before the change, then **Import workspace backup** at the new address. For a new version, add an entry to the `news` page. The pages need a connection and are left out of the offline app and the desktop app.
 
 ## Features
 
